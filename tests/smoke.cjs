@@ -102,6 +102,9 @@ async function runSmoke(codes){
  "check(transferPurchased()===2&&pantry.length===2&&pantry.includes('чеснок')&&shopping.length===1&&!shopping[0].done,'transfer preserves pending purchases and deduplicates stock');",
  "check(transferPurchased()===0&&JSON.parse(localStorage.getItem('asia-pantry')).includes('чеснок'),'transfer is idempotent and persisted');",
  "shopping=[{n:'неизвестный продукт тест',u:'г',q:1,done:true}];check(transferPurchased()===0&&shopping.length===1,'unknown purchased product not silently lost');",
+ "check(Object.keys(ingredientProfiles).length===28&&Object.values(ingredientProfiles).every(p=>p.original&&p.taste&&p.use&&p.distinction&&p.storage),'28 complete priority ingredient profiles');",
+ "check(ingredientGuideBody('лаочоу',true).includes('Хранение:')&&ingredientGuideBody('лаочоу',true).includes('Не перепутать:')&&!ingredientGuideBody('лаочоу',false).includes('Хранение:'),'shared guide full and compact profiles');",
+ "check(Object.keys(ingredientProfiles).every(n=>allIng.includes(ingredientKey(n))),'profiles refer to existing canonical ingredients');",
  "return {passed,recipeCount:recipes.length,ingredientCount:allIng.length,notices:[]};"
  ].join('\n');
  const run=new Function('document','localStorage','window','navigator','setInterval','clearInterval','alert','confirm',codes.join('\n')+'\nreturn (async()=>{'+checks+'})()');
