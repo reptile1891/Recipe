@@ -56,3 +56,11 @@ body{line-height:1.55}button,input,select{min-height:44px}button:focus-visible,i
 .importlabel input[type=file]{width:100%;min-width:0;max-width:100%}
 .device-preview table{table-layout:fixed;overflow-wrap:anywhere}
 .device-preview th:first-child,.device-preview td:first-child{width:50%}
+
+/* 0.31: compact ingredient reference in the cooking view. */
+.cooking-ingredients{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface)}
+.cooking-ingredients summary{cursor:pointer;min-height:32px;line-height:32px;color:var(--accent)}
+.cooking-ingredients h4{margin:12px 0 4px;font-size:14px;color:var(--secondary)}
+.cooking-ingredients ul{list-style:none;padding:0;margin:0}
+.cooking-ingredients li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--border);padding:7px 0;margin:0;font-size:15px}
+.cooking-ingredients li span{min-width:0;overflow-wrap:anywhere}.cooking-ingredients li b{white-space:nowrap;flex-shrink:0;font-size:14px}
