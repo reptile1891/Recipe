@@ -4,7 +4,7 @@ function load(k,d){try{return JSON.parse(localStorage.getItem('asia-'+k))??d}cat
 function nav(){ $('#nav').innerHTML=['Главная','Рецепты','Мои продукты','Избранное','Покупки','Справочник'].map(x=>`<button class="${tab===x?'active':''}" onclick="go('${x}')">${navIcons[x]||""}<span>${x==="Мои продукты"?"Кладовая":x}</span></button>`).join('') }function go(t){if(tab!==t||t==='Мои продукты'){pantryScreen='stock';pantryStockGroup='';pantryStockQuery='';pantryEditorQuery='';pantryEditorGroup='';pantryNotice='';pantryRecipeLimit=24;pantryRecipeSignature=''}tab=t;nav();render();window.scrollTo(0,0)}
 function options(a,v){return a.map(x=>`<option value="${esc(x)}" ${v===x?'selected':''}>${esc(x)}</option>`).join('')}
 function filters(){return `<div class="filters"><input id="q" placeholder="Блюдо или ингредиент" value="${esc(q)}" oninput="q=this.value;list()"><select onchange="country=this.value;region='';render()"><option value="">Все страны</option>${options(countries,country)}</select><select onchange="region=this.value;list()"><option value="">Все регионы</option>${options([...new Set(recipes.filter(r=>!country||r.c===country).flatMap(recipeRegions))].sort(),region)}</select><select onchange="kind=this.value;list()"><option value="">Все категории</option>${options([...new Set([...recipes.map(recipeType),'Соусы и заготовки'])].sort(),kind)}</select></div><div id="results"></div>`}
-function render(){let v=$('#view');if(['Рецепты','Избранное','Мои продукты'].includes(tab)){v.innerHTML=(tab==='Мои продукты'?`<div class="panel"><b>Что есть дома?</b><div class="filters"><input id="panq" placeholder="Найти продукт" oninput="chips()"></div><div class="chips" id="selected"></div><div class="chips" id="chips"></div></div>`:'')+filters();if(tab==='Мои продукты')chips();list()}else if(tab==='Покупки'){v.innerHTML=`<div class="panel"><div class="line"><h2>Список покупок</h2><button onclick="shopping=[];save('shopping',shopping);render()">Очистить</button></div>${shopping.length?shopping.map((x,i)=>`<div class="line"><label><input type="checkbox" ${x.done?'checked':''} onchange="shopping[${i}].done=this.checked;save('shopping',shopping)"> ${esc(ingredientLabel(x.n))} — ${fmt(x.q)} ${esc(x.u)}</label><button onclick="shopping.splice(${i},1);save('shopping',shopping);render()">×</button></div>`).join(''):'Пока пусто. Добавьте ингредиенты из рецепта.'}</div>`}else{v.innerHTML=`<div class="panel"><h2>Ингредиенты и замены</h2><p class="muted">Замены приближённые, меняют вкус; проверяйте состав на аллергены.</p><input placeholder="Найти ингредиент" oninput="guide(this.value)"><div id="guide"></div></div>`;guide('')}}
+function render(){let v=$('#view');if(['Рецепты','Избранное','Мои продукты'].includes(tab)){v.innerHTML=(tab==='Мои продукты'?`<div class="panel"><b>Что есть дома?</b><div class="filters"><input id="panq" placeholder="Найти продукт" oninput="chips()"></div><div class="chips" id="selected"></div><div class="chips" id="chips"></div></div>`:'')+filters();if(tab==='Мои продукты')chips();list()}else if(tab==='Покупки'){v.innerHTML=`<div class="panel"><div class="line"><h2>Список покупок</h2><button onclick="shopping=[];save('shopping',shopping);render()">Очистить</button></div>${shopping.length?shopping.map((x,i)=>`<div class="line"><label><input type="checkbox" ${x.done?'checked':''} onchange="setShoppingDone(${i},this.checked)"> ${esc(ingredientLabel(x.n))} — ${fmt(x.q)} ${esc(x.u)}</label><button onclick="shopping.splice(${i},1);save('shopping',shopping);render()">×</button></div>`).join(''):'Пока пусто. Добавьте ингредиенты из рецепта.'}</div>`}else{v.innerHTML=`<div class="panel"><h2>Ингредиенты и замены</h2><p class="muted">Замены приближённые, меняют вкус; проверяйте состав на аллергены.</p><input placeholder="Найти ингредиент" oninput="guide(this.value)"><div id="guide"></div></div>`;guide('')}}
 function guide(q){$('#guide').innerHTML=allIng.filter(x=>x.includes(q.toLowerCase())).map(x=>`<p><b>${esc(x)}</b><br>${esc(subs[x]||'Используйте по рецепту; специальная замена пока не описана.')}</p>`).join('')}
 function removePan(j){if(j<0||j>=pantry.length)return;pantry.splice(j,1);save('pantry',pantry);chips();list()}
 function chips(){let s=$('#panq').value.toLowerCase();$('#selected').innerHTML=pantry.map((x,j)=>`<button class="active" onclick="removePan(${j})">${esc(ingredientLabel(x))} ×</button>`).join('');$('#chips').innerHTML=allIng.filter(x=>!pantry.includes(x)&&ingredientSearch(x).includes(normalizeText(s))).map(x=>`<button onclick="togglePan(${allIng.indexOf(x)})">+ ${esc(ingredientLabel(x))}</button>`).join('')}
@@ -55,18 +55,18 @@ const oldOpen=openRecipe;openRecipe=function(id){prepared=new Set(cookingSession
 function scaledStep(s){if(current?.fixedPortions||portions===2)return s;return s.replace(/(\d+(?:[.,]\d+)?)\s*(мл|г)(?![а-яё])/gi,(m,n,u)=>fmt(Number(n.replace(',','.'))*portions/2)+' '+u)}
 function checkIngredient(idx,v){if(!current||!Number.isInteger(idx)||idx<0||idx>=current.ing.length)return;if(v)prepared.add(idx);else prepared.delete(idx);let e=$('#preparedCount');if(e)e.textContent=prepared.size+' / '+current.ing.length;if(step>=0)saveCooking();else if(cookingSession?.id===current.id){cookingSession.prepared=[...prepared];save('cooking-session',cookingSession)}}
 function startTimer(){let n=Number($('#minutes').value);if(!Number.isFinite(n)||n<=0||n>240)return;stopTimer();timerEnd=Date.now()+n*60000;timerHandle=setInterval(tick,250);tick()}function stopTimer(){clearInterval(timerHandle);timerHandle=null;timerEnd=0;let e=$('#clock');if(e)e.textContent='00:00'}function tick(){let e=$('#clock');if(!e)return;let n=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));e.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');if(n===0){clearInterval(timerHandle);timerHandle=null;timerEnd=0;e.textContent='Время вышло!'}}
-const oldDetail=detail;detail=function(){oldDetail();let r=current;let p=$('#detail');if(step<0){let ul=p.querySelector('.ingredients');let h=ul.previousElementSibling;h.innerHTML='Ингредиенты <small id="preparedCount" class="muted">'+prepared.size+' / '+r.ing.length+'</small>';ul.innerHTML=r.ing.map((i,j)=>{let a=available(i);return `<li><div class="line"><label class="ingredient-check"><input type="checkbox" ${prepared.has(j)?'checked':''} onchange="checkIngredient(${j},this.checked)"><b>${esc(ingredientLabel(i.n))}</b></label><span>${fmt(i.q*portions/(current.baseP||2))} ${i.u}</span></div>${a.type===1?`<small class="good">В кладовой есть замена: ${esc(ingredientLabel(a.alt))}</small><br>`:a.type===2?'<small class="good">Есть дома</small><br>':'<small class="warn">Нет в кладовой</small><br>'}${ingredientSub(i.n)?`<span class="muted">Замена: ${esc(ingredientSub(i.n))}</span>`:''}</li>`}).join('');p.querySelectorAll('ol li').forEach((el,j)=>el.textContent=scaledStep(r.steps[j]));let note=document.createElement('p');note.className='muted';note.textContent='При изменении порций массы и объёмы в шагах пересчитываются; время и температура не масштабируются. Доли яиц отмеряйте после взбивания.';ul.after(note)}else{p.querySelector('.step').textContent=scaledStep(r.steps[step]);let panel=document.createElement('div');panel.className='panel';panel.innerHTML=`<b>Кухонный таймер</b><div id="clock" class="timer">00:00</div><div class="line"><input id="minutes" type="number" min="1" max="240" value="5" aria-label="Минуты" style="width:90px"><button onclick="startTimer()">Старт</button><button onclick="stopTimer()">Сброс</button></div><details><summary>Ингредиенты на ${portions} порции</summary>${r.ing.map(i=>`<p>${esc(ingredientLabel(i.n))} — ${fmt(i.q*portions/(current.baseP||2))} ${i.u}</p>`).join('')}</details>`;p.querySelector('.step').after(panel);if(timerEnd)tick()}};
+const oldDetail=detail;detail=function(){oldDetail();let r=current;let p=$('#detail');if(step<0){let ul=p.querySelector('.ingredients');let h=ul.previousElementSibling;h.innerHTML='Ингредиенты <small id="recipePurchaseCount" class="muted">В покупках: '+recipePurchaseCount(r)+'</small><small class="recipe-ingredient-hint">Галочка — в покупки. Название — справка.</small>';ul.innerHTML=r.ing.map((i,j)=>recipePurchaseRow(r,i,j)).join('');p.querySelectorAll('ol li').forEach((el,j)=>el.textContent=scaledStep(r.steps[j]));let note=document.createElement('p');note.className='muted';note.textContent='При изменении порций массы и объёмы в шагах пересчитываются; время и температура не масштабируются. Доли яиц отмеряйте после взбивания.';ul.after(note)}else{p.querySelector('.step').textContent=scaledStep(r.steps[step]);let panel=document.createElement('div');panel.className='panel';panel.innerHTML=`<b>Кухонный таймер</b><div id="clock" class="timer">00:00</div><div class="line"><input id="minutes" type="number" min="1" max="240" value="5" aria-label="Минуты" style="width:90px"><button onclick="startTimer()">Старт</button><button onclick="stopTimer()">Сброс</button></div><details><summary>Ингредиенты на ${portions} порции</summary>${r.ing.map(i=>`<p>${esc(ingredientLabel(i.n))} — ${fmt(i.q*portions/(current.baseP||2))} ${i.u}</p>`).join('')}</details>`;p.querySelector('.step').after(panel);if(timerEnd)tick()}};
 $('#modal').addEventListener('close',stopTimer);
 
 
 
-guide=function(q){let term=q.toLowerCase().trim();$('#guide').innerHTML=allIng.filter(x=>normalizeText([ingredientSearch(x),descriptions[x],subs[x]].filter(Boolean).join(' ')).includes(normalizeText(term))).map(x=>`<div class="guideitem" data-ingredient="${esc(x)}"><b>${esc(ingredientLabel(x))}</b><p class="muted">${esc(Object.keys(ingredientAliases).filter(a=>ingredientKey(ingredientAliases[a])===x).join(", "))}</p><p>${esc(descriptions[x]||'')}</p><small>${esc(subs[x]?'Замена: '+subs[x]:'Специальная замена не описана.')}</small><div class="line"><button onclick="resetFilters();q=${esc(JSON.stringify(x))};go('Рецепты')">Найти блюда</button><button onclick="guidePan(${allIng.indexOf(x)},this)">${pantry.includes(x)?'Убрать из кладовой':'Есть дома'}</button></div></div>`).join('')||'<p>Ничего не найдено.</p>'};
+guide=function(q){let term=normalizeText(q);$('#guide').innerHTML=allIng.filter(x=>normalizeText([ingredientSearch(x),ingredientDescription(x),ingredientSub(x)].filter(Boolean).join(' ')).includes(term)).map(x=>ingredientGuideCard(x)).join('')||'<p>Ничего не найдено.</p>'};
 function guidePan(i,b){let x=allIng[i];pantry=pantry.includes(x)?pantry.filter(y=>y!==x):[...pantry,x];save('pantry',pantry);b.textContent=pantry.includes(x)?'Убрать из кладовой':'Есть дома'}
 let notes=load('notes',{});if(!notes||typeof notes!=='object'||Array.isArray(notes))notes={};const detail05=detail;detail=function(){detail05();if(step<0){let e=document.createElement('section');e.className='panel';e.innerHTML=`<h3>Мои заметки</h3><textarea rows="3" placeholder="Что изменить в следующий раз?">${esc(notes[current.id]||'')}</textarea>`;e.querySelector('textarea').oninput=ev=>{notes[current.id]=ev.target.value;save('notes',notes)};$('#detail').append(e)}};
 function backup(){let a=document.createElement('a');let url=URL.createObjectURL(new Blob([JSON.stringify({fav,shopping,pantry,notes,menu,history,ratings,cookingSession,kitchenTimers},null,2)],{type:'application/json'}));a.href=url;a.download='vkus-azii-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function restore(f){if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.fav)||!Array.isArray(d.pantry)||!Array.isArray(d.shopping)||!d.notes||typeof d.notes!=='object'||Array.isArray(d.notes))throw Error();if(!d.fav.every(Number.isInteger)||!d.pantry.every(x=>typeof x==='string')||!d.shopping.every(x=>x&&typeof x.n==='string'&&typeof x.u==='string'&&Number.isFinite(x.q)&&x.q>=0)||!Object.values(d.notes).every(x=>typeof x==='string'))throw Error();if(!confirm('Заменить текущие пользовательские данные данными копии?'))return;({fav,shopping,pantry,notes}=d);normalizeUserIngredients();menu=Array.isArray(d.menu)?d.menu.filter(x=>x&&Number.isInteger(x.id)&&Number.isInteger(x.p)&&x.p>=1&&x.p<=20):[];history=Array.isArray(d.history)?d.history.filter(x=>x&&Number.isInteger(x.id)&&Number.isInteger(x.p)&&x.p>=1&&x.p<=20&&typeof x.date==='string'&&Number.isFinite(Date.parse(x.date))):[];ratings=d.ratings&&typeof d.ratings==='object'&&!Array.isArray(d.ratings)?Object.fromEntries(Object.entries(d.ratings).filter(([k,v])=>/^\d+$/.test(k)&&Number.isInteger(v)&&v>=1&&v<=5)):{};let session=d.cookingSession,recipe=recipes.find(r=>r.id===session?.id);cookingSession=recipe&&Number.isInteger(session.step)&&session.step>=0&&session.step<recipe.steps.length&&Number.isInteger(session.p)&&session.p>=1&&session.p<=20?{id:recipe.id,p:recipe.fixedPortions?recipe.baseP:session.p,step:session.step,prepared:[...new Set((Array.isArray(session.prepared)?session.prepared:[]).filter(j=>Number.isInteger(j)&&j>=0&&j<recipe.ing.length))]}:null;kitchenTimers=Array.isArray(d.kitchenTimers)?d.kitchenTimers.filter(t=>t&&typeof t.id==='string'&&typeof t.label==='string'&&Number.isFinite(t.end)).map(t=>({id:t.id,label:t.label.slice(0,120),end:t.end,notified:!!t.notified||t.end<=Date.now()})):[];normalizeMenu();save('cooking-session',cookingSession);save('kitchen-timers',kitchenTimers);for(let [k,v] of Object.entries({fav,shopping,pantry,notes,menu,history,ratings}))save(k,v);render()}catch{alert('Не удалось прочитать резервную копию.')}}
 const render05=render;render=function(){render05();if(tab==='Покупки'){let e=document.createElement('div');e.className='panel';e.innerHTML=`<h3>Перенос данных</h3><button onclick="backup()">Скачать резервную копию</button> <label class="importlabel">Восстановить<input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></label>`;$('#view').append(e)}};
-addShopping=function(){let count=shoppingItems(current.ing,portions/(current.baseP||2));alert(count?'Недостающие продукты добавлены в покупки.':'Нет выбранных недостающих продуктов. Проверьте количества дома.');};
+addShopping=function(){let count=bulkRecipePurchases(current,portions);refreshRecipePurchaseRows();alert(count?'Недостающие продукты добавлены в покупки.':'Новых недостающих продуктов для добавления нет. Проверьте количества дома.');};
 
 
 
@@ -152,7 +152,7 @@ function ingredientSub(n){return subs[ingredientKey(n)]||subs[n]||''}
 const ingredientSearchCache=new Map(),recipeSearchCache=new Map();
 function ingredientSearch(n){if(ingredientSearchCache.has(n))return ingredientSearchCache.get(n);let k=ingredientKey(n),p=chinesePantry.find(x=>ingredientKey(x.n)===k);let value=normalizeText([n,k,ingredientLabel(k),p?.zh,p?.search,...(ingredientRetailTerms[k]||[]),...Object.keys(ingredientAliases).filter(a=>ingredientKey(ingredientAliases[a])===k)].join(' '));ingredientSearchCache.set(n,value);return value}
 function matchesRecipe(r,term){let s=recipeSearchCache.get(r.id);if(s===undefined){s=normalizeText([r.n,recipeLabel(r),r.c,...recipeRegions(r),...r.ing.map(i=>ingredientSearch(i.n))].join(' '));recipeSearchCache.set(r.id,s)}return normalizeText(term).split(' ').every(t=>s.includes(t))}
-function normalizeUserIngredients(){fav=[...new Set((Array.isArray(fav)?fav:[]).filter(Number.isInteger))];pantry=[...new Set((Array.isArray(pantry)?pantry:[]).filter(x=>typeof x==='string'&&x.trim()).map(ingredientKey))];let merged=new Map();for(let i of (Array.isArray(shopping)?shopping:[])){if(!i||typeof i.n!=='string'||typeof i.u!=='string'||!Number.isFinite(i.q)||i.q<0)continue;let n=ingredientKey(i.n),u=ingredientUnit(i.u),k=JSON.stringify([n,u,!!i.done]);if(merged.has(k))merged.get(k).q+=i.q;else merged.set(k,{...i,n,u,done:!!i.done})}shopping=[...merged.values()];save('pantry',pantry);save('shopping',shopping)}
+function normalizeUserIngredients(){fav=[...new Set((Array.isArray(fav)?fav:[]).filter(Number.isInteger))];pantry=[...new Set((Array.isArray(pantry)?pantry:[]).filter(x=>typeof x==='string'&&x.trim()).map(ingredientKey))];let merged=new Map();for(let i of (Array.isArray(shopping)?shopping:[])){if(!i||typeof i.n!=='string'||typeof i.u!=='string'||!Number.isFinite(i.q)||i.q<0)continue;let n=ingredientKey(i.n),u=ingredientUnit(i.u),k=JSON.stringify([n,u,!!i.done]);let parts=validRecipeParts(i,n,u);if(merged.has(k)){let x=merged.get(k);x.q+=i.q;for(const [key,q] of Object.entries(parts))x.recipeParts[key]=(x.recipeParts[key]||0)+q}else merged.set(k,{...i,n,u,done:!!i.done,recipeParts:parts})}shopping=[...merged.values()];save('pantry',pantry);save('shopping',shopping)}
 for(const [a,k] of Object.entries(ingredientAliases)){if(descriptions[a]&&!descriptions[ingredientKey(k)])descriptions[ingredientKey(k)]=descriptions[a];if(subs[a]&&!subs[ingredientKey(k)])subs[ingredientKey(k)]=subs[a];if(equivalents[a]&&!equivalents[ingredientKey(k)])equivalents[ingredientKey(k)]=equivalents[a]}
 for(const data of [descriptions,subs,equivalents,ingredientLabels,ingredientRetailTerms])for(const [n,v] of Object.entries(data)){const k=ingredientKey(n);if(!(k in data))data[k]=v}
 allIng.splice(0,allIng.length,...[...new Set(allIng.map(ingredientKey))].sort((a,b)=>a.localeCompare(b,'ru')));normalizeUserIngredients();
@@ -321,4 +321,89 @@ $('#view').addEventListener('click',pantryClick);
 $('#view').addEventListener('input',pantryInput);
 $('#view').addEventListener('change',pantryChange);
 
+// 0.23: recipe-origin quantities are stored on the shopping row, alongside its total.
+function purchasePartKey(r,j){return r.id+':'+j}
+function validRecipeParts(row,n,u){
+ const parts={};if(row.done||!row.recipeParts||typeof row.recipeParts!=='object'||Array.isArray(row.recipeParts))return parts;
+ let total=0;for(const [key,q] of Object.entries(row.recipeParts)){
+  if(!/^\d+:\d+$/.test(key)||!Number.isFinite(q)||q<=0)continue;
+  const [id,j]=key.split(':').map(Number),r=recipes.find(r=>r.id===id),i=r?.ing[j];
+  if(!i||ingredientKey(i.n)!==n||ingredientUnit(i.u)!==u)continue;
+  parts[key]=q;total+=q;
+ }
+ return total<=row.q+1e-8?parts:{};
+}
+function recipePurchaseAmount(r,j){
+ const i=r?.ing[j];if(!i)return 0;const key=purchasePartKey(r,j),n=ingredientKey(i.n),u=ingredientUnit(i.u);
+ return shopping.reduce((q,x)=>q+(!x.done&&ingredientKey(x.n)===n&&ingredientUnit(x.u)===u?(Number(x.recipeParts?.[key])||0):0),0);
+}
+function setRecipePurchase(r,j,p,on){
+ if(!r||!Number.isInteger(j)||!r.ing[j])return false;
+ const i=r.ing[j],n=ingredientKey(i.n),u=ingredientUnit(i.u),key=purchasePartKey(r,j);
+ if(basic.includes(n))return false;
+ if(on){
+  if(recipePurchaseAmount(r,j)>0)return false;
+  const q=i.q*p/(r.baseP||2);if(!Number.isFinite(q)||q<=0)return false;
+  let x=shopping.find(x=>!x.done&&ingredientKey(x.n)===n&&ingredientUnit(x.u)===u);
+  if(!x){x={n,u,q:0,done:false,recipeParts:{}};shopping.push(x)}
+  x.recipeParts={...(x.recipeParts||{}),[key]:q};x.q+=q;
+ }else{
+  if(!recipePurchaseAmount(r,j))return false;
+  for(const x of shopping){if(x.done||ingredientKey(x.n)!==n||ingredientUnit(x.u)!==u||!x.recipeParts?.[key])continue;x.q=Math.max(0,x.q-x.recipeParts[key]);delete x.recipeParts[key]}
+  shopping=shopping.filter(x=>x.done||x.q>1e-8);
+ }
+ save('shopping',shopping);return true;
+}
+function setShoppingDone(j,done){const x=shopping[j];if(!x)return;x.done=!!done;if(done)delete x.recipeParts;save('shopping',shopping)}
+function recipePurchaseStatus(r,j){
+ const i=r.ing[j],a=available(i),purchased=recipePurchaseAmount(r,j),target=i.q*portions/(r.baseP||2);
+ const status=a.type===2?'<small class="good">Есть дома</small>':a.type===1?'<small class="good">Есть замена: '+esc(ingredientLabel(a.alt))+'</small>':'<small class="warn">Нет в кладовой</small>';
+ return status+(purchased?'<small class="recipe-purchase-added">В покупках: '+fmt(purchased)+' '+esc(i.u)+(Math.abs(purchased-target)>1e-8?' · другое количество':'')+'</small>':'');
+}
+function recipePurchaseRow(r,i,j){
+ const disabled=basic.includes(ingredientKey(i.n)),q=recipePurchaseAmount(r,j);
+ return '<li><div class="recipe-ingredient-row"><input type="checkbox" data-recipe-purchase="'+j+'" aria-label="В покупки: '+esc(ingredientLabel(i.n))+'" '+(q?'checked ':'')+(disabled?'disabled ':'')+'onchange="toggleRecipePurchase('+j+',this.checked)"><button type="button" class="recipe-ingredient-link" onclick="openIngredientInfo('+j+')"><span>'+esc(ingredientLabel(i.n))+'</span><span class="recipe-info-icon" aria-hidden="true">ⓘ</span></button><span class="recipe-ingredient-amount">'+fmt(i.q*portions/(r.baseP||2))+' '+esc(i.u)+'</span></div><div class="recipe-ingredient-status" data-purchase-status="'+j+'">'+recipePurchaseStatus(r,j)+'</div></li>';
+}
+function recipePurchaseCount(r){return r.ing.reduce((n,i,j)=>n+Number(recipePurchaseAmount(r,j)>0),0)}
+function refreshRecipePurchaseRows(){
+ if(!current||step>=0)return;
+ const root=$('#detail');if(!root)return;
+ for(const e of root.querySelectorAll('[data-recipe-purchase]'))e.checked=recipePurchaseAmount(current,Number(e.dataset.recipePurchase))>0;
+ for(const e of root.querySelectorAll('[data-purchase-status]'))e.innerHTML=recipePurchaseStatus(current,Number(e.dataset.purchaseStatus));
+ const count=$('#recipePurchaseCount');if(count)count.textContent='В покупках: '+recipePurchaseCount(current);
+}
+function toggleRecipePurchase(j,on){if(!current||step>=0)return;setRecipePurchase(current,j,portions,on);refreshRecipePurchaseRows()}
+function bulkRecipePurchases(r,p){
+ const rows=r.ing.map((i,j)=>({i,j,a:available(i)})).filter(x=>x.a.type!==2&&!recipePurchaseAmount(r,x.j));
+ const originals=rows.some(x=>x.a.type===1)&&confirm('Есть приближённые замены. Добавить в покупки также оригинальные продукты?');
+ let count=0;for(const {j,a} of rows)if(a.type===0||originals)count+=Number(setRecipePurchase(r,j,p,true));return count;
+}
+function ingredientGuideBody(n,full=false){
+ const k=ingredientKey(n),p=chinesePantry.find(x=>ingredientKey(x.n)===k),desc=ingredientDescription(k)||p?.description||'Описание этого продукта пока не добавлено в справочник.',sub=ingredientSub(k)||'Специальная замена пока не описана.';
+ const aliases=[...new Set([p?.zh,p?.search,...Object.keys(ingredientAliases).filter(a=>ingredientKey(ingredientAliases[a])===k&&a!==k)].filter(Boolean))];
+ return (full&&aliases.length?'<p class="muted">'+esc(aliases.join(' · '))+'</p>':'')+'<p>'+esc(desc)+'</p><small>'+esc('Замена: '+sub)+'</small>';
+}
+function ingredientGuideCard(n,modal=false){
+ const k=ingredientKey(n),i=allIng.indexOf(k);
+ return '<div class="guideitem" data-ingredient="'+esc(k)+'"><b>'+esc(ingredientLabel(k))+'</b>'+ingredientGuideBody(k,true)+(modal?'':'<div class="line"><button onclick="resetFilters();q='+esc(JSON.stringify(k))+';go(\'Рецепты\')">Найти блюда</button><button onclick="guidePan('+i+',this)">'+(pantry.includes(k)?'Убрать из кладовой':'Есть дома')+'</button></div>')+'</div>';
+}
+let ingredientInfoIndex=-1,ingredientInfoFull=false;
+function renderIngredientInfo(){
+ const i=current?.ing[ingredientInfoIndex];if(!i)return;
+ const n=ingredientKey(i.n),a=available(i),p=chinesePantry.find(x=>ingredientKey(x.n)===n),q=recipePurchaseAmount(current,ingredientInfoIndex),isBasic=basic.includes(n);
+ const stock=pantry.includes(n),title=ingredientLabel(n);
+ $('#ingredient-detail').innerHTML='<div class="line"><small class="muted">'+(ingredientInfoFull?'Справочник продуктов':esc(ingredientGroup(n)))+'</small><button type="button" onclick="closeIngredientInfo()">Закрыть ×</button></div><h2 id="ingredient-info-title">'+esc(ingredientInfoFull?'Справочник: '+title:title)+'</h2>'+(ingredientInfoFull?ingredientGuideCard(n,true):'<p class="muted">'+esc([p?.zh,p?.search].filter(Boolean).join(' · '))+'</p><div class="ingredient-info-body">'+ingredientGuideBody(n,false)+'</div>')+'<p class="muted">В рецепте: '+fmt(i.q*portions/(current.baseP||2))+' '+esc(i.u)+(q?' · в покупках: '+fmt(q)+' '+esc(i.u):'')+'</p><div class="ingredient-info-actions"><button type="button" onclick="toggleInfoStock()" '+(isBasic?'disabled':'')+'>'+(isBasic?'Вода доступна':stock?'Убрать из кладовой':'＋ В кладовую')+'</button><button type="button" onclick="toggleInfoPurchase()" '+(isBasic?'disabled':'')+'>'+(q?'Убрать из покупок':'＋ В покупки')+'</button></div><button type="button" class="primary ingredient-info-primary" onclick="'+(ingredientInfoFull?'closeIngredientInfo()':'showIngredientGuide()')+'">'+(ingredientInfoFull?'Вернуться к рецепту':'Открыть в справочнике')+'</button>'+(ingredientInfoFull?'<button class="ingredient-info-primary" onclick="ingredientInfoFull=false;renderIngredientInfo()">← К краткой справке</button>':'');
+}
+function openIngredientInfo(j){if(!current||step>=0||!Number.isInteger(j)||!current.ing[j])return;ingredientInfoIndex=j;ingredientInfoFull=false;renderIngredientInfo();const d=$('#ingredient-modal');if(d&&!d.open)d.showModal()}
+function showIngredientGuide(){if(ingredientInfoIndex<0)return;ingredientInfoFull=true;renderIngredientInfo()}
+function closeIngredientInfo(){const d=$('#ingredient-modal');if(d?.open)d.close();ingredientInfoIndex=-1;ingredientInfoFull=false}
+function toggleInfoStock(){
+ const i=current?.ing[ingredientInfoIndex];if(!i)return;const n=ingredientKey(i.n);if(basic.includes(n))return;
+ pantry=pantry.includes(n)?pantry.filter(x=>x!==n):[...pantry,n];save('pantry',pantry);refreshRecipePurchaseRows();renderIngredientInfo();
+ if(tab==='Мои продукты'){if(pantryScreen==='recipes')list();else if(pantryScreen==='stock')refreshPantryStock();else chips()}
+}
+function toggleInfoPurchase(){if(!current||ingredientInfoIndex<0)return;toggleRecipePurchase(ingredientInfoIndex,!recipePurchaseAmount(current,ingredientInfoIndex));renderIngredientInfo()}
+
+$('#ingredient-modal')?.addEventListener('close',()=>{ingredientInfoIndex=-1;ingredientInfoFull=false});
+$('#modal').addEventListener('close',closeIngredientInfo);
 normalizeMenu();nav();render();
