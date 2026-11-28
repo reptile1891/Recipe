@@ -1,12 +1,12 @@
-/* 0.32.21: complete local snapshot; change cache version and asset list on every release. */
-const CACHE='vkus-azii-03221',PREFIX='vkus-azii-';
+/* 0.32.22: complete local snapshot; change cache version and asset list on every release. */
+const CACHE='vkus-azii-03222',PREFIX='vkus-azii-';
 const ASSETS=[
   "./",
   "index.html",
   "manifest.webmanifest",
   "icons/192.png",
   "icons/512.png",
-  "style.css?v=03221",
+  "style.css?v=03222",
   "assets/cuisines/cambodia.webp",
   "assets/cuisines/china.webp",
   "assets/cuisines/indonesia.webp",
@@ -20,21 +20,21 @@ const ASSETS=[
   "assets/cuisines/thailand.webp",
   "assets/cuisines/vietnam.webp",
   "data/recipes.js",
-  "data/recipes/thailand.js?v=0323",
-  "data/recipes/vietnam.js?v=03221",
-  "data/recipes/indonesia.js?v=03220",
-  "data/recipes/malaysia.js?v=03219",
-  "data/recipes/philippines.js?v=03219",
+  "data/recipes/thailand.js?v=03222",
+  "data/recipes/vietnam.js?v=03222",
+  "data/recipes/indonesia.js?v=03222",
+  "data/recipes/malaysia.js?v=03222",
+  "data/recipes/philippines.js?v=03222",
   "data/recipes/singapore.js?v=03221",
   "data/recipes/laos.js?v=03220",
-  "data/recipes/cambodia.js?v=03220",
-  "data/recipes/myanmar.js?v=03221",
-  "data/recipes/south-korea.js?v=0322",
-  "data/recipes/north-korea.js?v=0324",
-  "data/recipes/china.js?v=018",
+  "data/recipes/cambodia.js?v=03222",
+  "data/recipes/myanmar.js?v=03222",
+  "data/recipes/south-korea.js?v=03222",
+  "data/recipes/north-korea.js?v=03222",
+  "data/recipes/china.js?v=03222",
   "data/ingredients.js?v=03211",
   "data/encyclopedia.js?v=027",
-  "app.js?v=03221",
+  "app.js?v=03222",
   "pwa.js?v=029"
 ];
 const ROOT=self.registration.scope;
