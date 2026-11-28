@@ -64,3 +64,18 @@ body{line-height:1.55}button,input,select{min-height:44px}button:focus-visible,i
 .cooking-ingredients ul{list-style:none;padding:0;margin:0}
 .cooking-ingredients li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--border);padding:7px 0;margin:0;font-size:15px}
 .cooking-ingredients li span{min-width:0;overflow-wrap:anywhere}.cooking-ingredients li b{white-space:nowrap;flex-shrink:0;font-size:14px}
+
+/* 0.32.6: compact recipe detail. */
+#detail .recipe-meta{font-size:14px;color:var(--secondary);margin:8px 0 14px}
+#detail .recipe-overview{margin:8px 0 12px}#detail .recipe-intro{font-size:14px;margin:6px 0 10px;line-height:1.55}
+#detail .prep-notes,#detail .recipe-about{padding:9px 12px;font-size:13px;border:1px solid var(--border);border-radius:10px;margin:6px 0}#detail .recipe-about summary{cursor:pointer;font-weight:600}#detail .prep-notes ul{margin-bottom:6px}
+#detail .recipe-controls{margin:12px 0;gap:8px}#detail .recipe-controls>button{font-size:14px;padding:8px 12px}
+#detail .recipe-portions{display:flex;align-items:center;gap:8px;font-size:14px}#detail .recipe-portions button{min-width:40px;padding:8px}#detail .recipe-portions-fixed button{display:none}
+#detail .recipe-start{display:block;width:100%;margin:12px 0 20px;font-weight:700;min-height:48px}
+#detail .recipe-shopping-actions{margin:12px 0 20px}#detail .recipe-shopping-actions button{width:100%;font-size:14px}
+#detail .ingredients{margin:8px 0}#detail .ingredients li:not(.ingredient-group-title){margin:0;padding:7px 0}#detail .ingredients .ingredient-group-title{margin:10px 0 2px;padding:6px 9px;letter-spacing:0;text-transform:none}
+#detail .recipe-ingredient-status{font-size:12px}#detail .recipe-ingredient-link{min-height:40px}
+#detail .recipe-extra{margin:10px 0;padding:12px 14px;box-shadow:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;line-height:1.55}
+#detail .recipe-extra summary{cursor:pointer;font-size:15px;font-weight:650}#detail .recipe-extra[open]>summary{margin-bottom:10px}#detail .recipe-extra textarea{width:100%;box-sizing:border-box}#detail .recipe-extra p:last-child{margin-bottom:0}
+#detail .personal{margin:14px 0;box-shadow:none}#detail .personal h3{margin-top:0}
+@media(max-width:420px){#detail .recipe-controls{align-items:center}#detail .recipe-controls>button{font-size:13px;padding:8px}#detail .recipe-portions{gap:5px}#detail .recipe-portions button{min-width:35px;padding:5px}}
