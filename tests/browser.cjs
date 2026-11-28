@@ -18,7 +18,7 @@ const base = process.env.RECIPE_URL || 'http://127.0.0.1:8000/';
         await page.locator('#nav button').filter({hasText:'Кладовая'}).click();
         await page.locator('[data-pantry-action="add"]').click();
         await page.locator('[data-pantry-search="add"]').fill('чеснок');
-        const garlic = page.getByRole('button',{name:'Добавить: чеснок',exact:true});
+        const garlic = page.getByRole('button',{name:'Добавить: Чеснок',exact:true});
         await garlic.click();
         await garlic.waitFor({state:'detached'});
         await page.getByRole('button',{name:'Готово ✓',exact:true}).click();
