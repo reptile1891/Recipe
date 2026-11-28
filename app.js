@@ -60,7 +60,7 @@ $('#modal').addEventListener('close',stopTimer);
 
 
 
-guide=function(q){let term=normalizeText(q);$('#guide').innerHTML=allIng.filter(x=>normalizeText([ingredientSearch(x),ingredientDescription(x),ingredientSub(x)].filter(Boolean).join(' ')).includes(term)).map(x=>ingredientGuideCard(x)).join('')||'<p>Ничего не найдено.</p>'};
+guide=function(q){let term=normalizeText(q);$('#guide').innerHTML=allIng.filter(x=>normalizeText([ingredientSearch(x),ingredientDescription(x),ingredientSub(x),ingredientProfiles[ingredientKey(x)]?.original].filter(Boolean).join(' ')).includes(term)).map(x=>ingredientGuideCard(x)).join('')||'<p>Ничего не найдено.</p>'};
 function guidePan(i,b){let x=allIng[i];pantry=pantry.includes(x)?pantry.filter(y=>y!==x):[...pantry,x];save('pantry',pantry);b.textContent=pantry.includes(x)?'Убрать из кладовой':'Есть дома'}
 let notes=load('notes',{});if(!notes||typeof notes!=='object'||Array.isArray(notes))notes={};const detail05=detail;detail=function(){detail05();if(step<0){let e=document.createElement('section');e.className='panel';e.innerHTML=`<h3>Мои заметки</h3><textarea rows="3" placeholder="Что изменить в следующий раз?">${esc(notes[current.id]||'')}</textarea>`;e.querySelector('textarea').oninput=ev=>{notes[current.id]=ev.target.value;save('notes',notes)};$('#detail').append(e)}};
 function backup(){let a=document.createElement('a');let url=URL.createObjectURL(new Blob([JSON.stringify({fav,shopping,pantry,notes,menu,history,ratings,cookingSession,kitchenTimers},null,2)],{type:'application/json'}));a.href=url;a.download='vkus-azii-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -381,7 +381,8 @@ function bulkRecipePurchases(r,p){
 function ingredientGuideBody(n,full=false){
  const k=ingredientKey(n),p=chinesePantry.find(x=>ingredientKey(x.n)===k),desc=ingredientDescription(k)||p?.description||'Описание этого продукта пока не добавлено в справочник.',sub=ingredientSub(k)||'Специальная замена пока не описана.';
  const aliases=[...new Set([p?.zh,p?.search,...Object.keys(ingredientAliases).filter(a=>ingredientKey(ingredientAliases[a])===k&&a!==k)].filter(Boolean))];
- return (full&&aliases.length?'<p class="muted">'+esc(aliases.join(' · '))+'</p>':'')+'<p>'+esc(desc)+'</p><small>'+esc('Замена: '+sub)+'</small>';
+ const profile=ingredientProfiles[k]||ingredientProfiles[n];const extra=profile?'<div class="ingredient-profile">'+(full?'<p class="muted">'+esc(profile.original)+'</p>':'')+'<p><b>Вкус:</b> '+esc(profile.taste)+'</p><p><b>Применение:</b> '+esc(profile.use)+'</p>'+(full?'<p><b>Не перепутать:</b> '+esc(profile.distinction)+'</p><p><b>Хранение:</b> '+esc(profile.storage)+'</p>'+(profile.reference?'<a href="'+esc(profile.reference)+'" target="_blank" rel="noopener noreferrer">Справочный материал</a>':''):'')+'</div>':'';
+ return (full&&aliases.length?'<p class="muted">'+esc(aliases.join(' · '))+'</p>':'')+'<p>'+esc(desc)+'</p><small>'+esc('Замена: '+sub)+'</small>'+extra;
 }
 function ingredientGuideCard(n,modal=false){
  const k=ingredientKey(n),i=allIng.indexOf(k);
