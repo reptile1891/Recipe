@@ -44,3 +44,6 @@ body{line-height:1.55}button,input,select{min-height:44px}button:focus-visible,i
 
 /* 0.24: shopping */
 .shopping-group{padding:10px 14px}.shopping-group h3{margin:0 0 6px;font-size:15px;color:var(--accent)}.shopping-row{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--border)}.shopping-row label{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}.shopping-row input{width:21px;height:21px;flex-shrink:0}.shopping-row b{font-size:13px;white-space:nowrap}.shopping-row button{min-width:40px;padding:4px}.shopping-transfer{display:grid;gap:8px}.shopping-backup{margin-top:14px}.shopping-backup summary{cursor:pointer;margin-bottom:8px}
+
+/* 0.26 menu */
+.menu-course h3,.menu-groceries h3{margin:0 0 8px;color:var(--accent);font-size:17px}.menu-groceries{margin-top:16px}.menu-groceries>.primary{width:100%;margin-bottom:12px}.menu-groceries summary{cursor:pointer;font-weight:600}.menu-course .menurow .line{flex-shrink:0}.menu-course .linklike{flex:1;min-width:0;overflow-wrap:anywhere}.menu-course .menurow b{white-space:nowrap;font-size:13px}
