@@ -279,3 +279,29 @@ main{max-width:1180px;padding-top:10px}nav{background:var(--surface);box-shadow:
 #detail[data-cuisine-theme]:not([data-cuisine-theme=""]) .cooking-top progress::-webkit-progress-value{background:var(--cuisine-detail)}
 #detail[data-cuisine-theme]:not([data-cuisine-theme=""]) .cooking-top progress::-moz-progress-bar{background:var(--cuisine-detail)}
 @media(max-width:650px){.cuisine-heading{padding:15px;min-height:91px}.cuisine-heading h2{font-size:27px}.cuisine-heading-flag{width:62px;height:52px}.cuisine-heading-flag svg{width:43px;height:29px}}
+
+/* 0.32.18 — original illustrated cover art for the twelve cuisine collections. */
+[data-cuisine-theme="cambodia"]{--cuisine-cover:url("assets/cuisines/cambodia.webp")}
+[data-cuisine-theme="china"]{--cuisine-cover:url("assets/cuisines/china.webp")}
+[data-cuisine-theme="indonesia"]{--cuisine-cover:url("assets/cuisines/indonesia.webp")}
+[data-cuisine-theme="laos"]{--cuisine-cover:url("assets/cuisines/laos.webp")}
+[data-cuisine-theme="malaysia"]{--cuisine-cover:url("assets/cuisines/malaysia.webp")}
+[data-cuisine-theme="myanmar"]{--cuisine-cover:url("assets/cuisines/myanmar.webp")}
+[data-cuisine-theme="north-korea"]{--cuisine-cover:url("assets/cuisines/north-korea.webp")}
+[data-cuisine-theme="philippines"]{--cuisine-cover:url("assets/cuisines/philippines.webp")}
+[data-cuisine-theme="singapore"]{--cuisine-cover:url("assets/cuisines/singapore.webp")}
+[data-cuisine-theme="south-korea"]{--cuisine-cover:url("assets/cuisines/south-korea.webp")}
+[data-cuisine-theme="thailand"]{--cuisine-cover:url("assets/cuisines/thailand.webp")}
+[data-cuisine-theme="vietnam"]{--cuisine-cover:url("assets/cuisines/vietnam.webp")}
+.countrytile[data-cuisine-theme]{padding:5px 5px 9px;min-width:0;gap:4px;overflow:hidden;justify-content:flex-start;background:var(--surface);border-color:var(--cuisine-border)}
+.countrytile[data-cuisine-theme]:before,.countrytile[data-cuisine-theme]:after{display:none}
+.countrytile .cuisine-tile-art{position:relative;display:block;width:100%;aspect-ratio:1.12;background-color:var(--cuisine-light);background-image:var(--cuisine-cover);background-position:center;background-size:cover;background-repeat:no-repeat;border-radius:10px;overflow:hidden;isolation:isolate}
+.countrytile .cuisine-tile-art .homeflag{position:absolute;left:6px;bottom:6px;display:inline-flex;align-items:center;padding:3px;border-radius:5px;background:#fff9edee;box-shadow:0 2px 6px #0005}
+.countrytile .cuisine-tile-art .homeflag svg{width:26px;height:17px;box-shadow:none;border:0;border-radius:2px}
+.countrytile strong{padding:4px 3px 0}.countrytile small{padding:0 3px}
+.cuisine-heading .cuisine-heading-flag{position:relative;width:104px;height:104px;background-color:var(--cuisine-light);background-image:var(--cuisine-cover);background-size:cover;background-position:center;overflow:hidden;box-shadow:0 2px 12px #0003;border:1px solid #fff6}
+.cuisine-heading .cuisine-heading-flag .homeflag{position:absolute;left:5px;bottom:5px;display:flex;padding:3px;background:#fff9edee;border-radius:5px;box-shadow:0 2px 6px #0003}
+.cuisine-heading .cuisine-heading-flag svg{width:31px;height:21px;border-radius:2px;box-shadow:none}
+@media(min-width:651px){.cuisine-heading .cuisine-heading-flag{width:126px;height:112px}.countrytile[data-cuisine-theme]{min-height:0}}
+@media(max-width:650px){.countrygrid{grid-auto-columns:minmax(104px,33%)}.countrytile .cuisine-tile-art{aspect-ratio:1}.countrytile[data-cuisine-theme]{min-height:0;padding:4px 4px 8px}.countrytile strong{font-size:12px}.cuisine-heading .cuisine-heading-flag{width:88px;height:88px}}
+@media(max-width:340px){.countrygrid{grid-auto-columns:minmax(91px,37%)}.cuisine-heading .cuisine-heading-flag{width:72px;height:72px}.cuisine-heading h2{font-size:23px}}
