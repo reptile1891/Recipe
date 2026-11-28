@@ -344,7 +344,7 @@ const detailChina=detail;detail=function(){if(current?.fixedPortions)portions=cu
 const detailChinaNotes=detail;detail=function(){detailChinaNotes();if(step>=0||!current?.fixedPortions)return;let r=current,p=$('#detail');let advice=p.querySelector('.recipe-advice');if(r.recipeAdvice&&advice){advice.replaceChildren();let h=document.createElement('summary'),t=document.createElement('p');h.textContent='Ошибки и замены';t.textContent=r.recipeAdvice.replace(/^Ошибки и замены\.\s*/,'');advice.append(h,t)}for(const [title,value] of [['Оборудование',r.equipment],['Подача и хранение',r.storage]]){if(!value)continue;let section=document.createElement('details');section.className='panel';let summary=document.createElement('summary'),text=document.createElement('p');summary.textContent=title;text.textContent=value.replace(/^(Оборудование|Хранение|Подача и хранение)\.\s*/,'');section.append(summary,text);p.append(section)}};
 
 // 0.21 — stock first: categories, separate product picker and separate recipe matching.
-let pantryScreen='stock',pantryStockGroup='',pantryStockQuery='',pantryEditorQuery='',pantryEditorGroup='',pantryNotice='',pantryEditorLimit=24,pantryRecipeLimit=24,pantryRecipeSignature='';
+let pantryScreen='stock',pantryStockGroup='',pantryStockQuery='',pantryEditorQuery='',pantryEditorGroup='',pantryNotice='',pantryRecipeLimit=24,pantryRecipeSignature='';
 const pantryGroupOrder=['Соусы и пасты','Специи и приправы','Мясо и птица','Овощи и зелень','Рис, лапша и мука','Рыба и морепродукты','Соевые продукты','Прочее'];
 const pantryGroupIcons=['bottle','leaf','meat','carrot','grain','fish','bean','box'];
 const pantryGroupPaths={bottle:'M9 3h6v5l3 4v8H6v-8l3-4z M6 14h12 M6 18h12',leaf:'M20 4C8 3 3 9 5 16c7 5 14 0 15-12z M4 21l10-10',meat:'M7 16c-4-1-4-6-1-9 4-5 11-5 14-1 3 5-2 10-7 11l-2 3H7l-2-2z M13 8c2-2 5 0 3 2-1 2-5 1-3-2z',carrot:'M15 5l4-3 M16 6l6-1 M17 8l5 3 M16 8c-3-3-7 0-8 3L3 22l12-6c4-2 5-5 1-8z M8 14l3 2 M12 9l3 2',grain:'M12 22V3 M12 8C7 8 5 5 5 3c5 0 7 3 7 5z M12 12c5 0 7-3 7-5-5 0-7 3-7 5z M12 16c-5 0-7-3-7-5 5 0 7 3 7 5z M12 20c5 0 7-3 7-5-5 0-7 3-7 5z',fish:'M3 12c5-7 11-7 15-2l4-3v10l-4-3c-4 5-10 5-15-2z M8 11h.01',bean:'M8 3c6-1 4 5 8 6 6 1 7 6 3 10-5 5-12 1-15-4C1 9 3 4 8 3z M9 5c-1 4 1 6 4 8',box:'M3 7l9-4 9 4v11l-9 4-9-4z M3 7l9 5 9-5 M12 12v10'};
@@ -365,15 +365,15 @@ function pantryProductRows(items,mode){
 function pantryStockMarkup(){
  const items=pantryCandidates('manage',pantryStockQuery,pantryStockGroup);
  if(pantryStockGroup||pantryStockQuery.trim()){
-  const availableItems=pantryCandidates('add',pantryStockQuery,pantryStockGroup),shown=availableItems.slice(0,pantryEditorLimit);
-  return '<div class="pantry-section-label">В кладовой · '+items.length+'</div><div class="pantry-product-list pantry-stock-items">'+(items.length?pantryProductRows(items,'manage'):'<p class="muted pantry-empty">Пока ничего нет. Добавьте продукты ниже.</p>')+'</div><div class="pantry-section-label">Добавить продукты · '+availableItems.length+'</div><div class="pantry-product-list pantry-stock-items">'+(shown.length?pantryProductRows(shown,'add'):'<p class="muted pantry-empty">'+(pantryStockQuery?'Других продуктов не найдено.':'Все доступные продукты этой категории добавлены.')+'</p>')+'</div>'+(availableItems.length>shown.length?'<button class="pantry-inline-add" data-pantry-more="stock">Показать ещё · '+shown.length+' из '+availableItems.length+'</button>':'');
+  const availableItems=pantryCandidates('add',pantryStockQuery,pantryStockGroup),shown=availableItems;
+  return '<div class="pantry-section-label">В кладовой · '+items.length+'</div><div class="pantry-product-list pantry-stock-items">'+(items.length?pantryProductRows(items,'manage'):'<p class="muted pantry-empty">Пока ничего нет. Добавьте продукты ниже.</p>')+'</div><div class="pantry-section-label">Добавить продукты · '+availableItems.length+'</div><div class="pantry-product-list pantry-stock-items">'+(shown.length?pantryProductRows(shown,'add'):'<p class="muted pantry-empty">'+(pantryStockQuery?'Других продуктов не найдено.':'Все доступные продукты этой категории добавлены.')+'</p>')+'</div>';
  }
- return '<div class="pantry-categories">'+pantryGroupOrder.map((g,i)=>'<button type="button" class="pantry-category" data-pantry-group="'+i+'">'+pantryGroupIcon(i)+'<span>'+esc(g)+'</span><b>'+items.filter(n=>ingredientGroup(n)===g).length+'</b><span class="pantry-chevron" aria-hidden="true">›</span></button>').join('')+'</div>';
+ const catalog=allIng.filter(n=>!basic.includes(n));return '<div class="pantry-categories">'+pantryGroupOrder.map((g,i)=>{const owned=items.filter(n=>ingredientGroup(n)===g).length,total=catalog.filter(n=>ingredientGroup(n)===g).length;return '<button type="button" class="pantry-category" data-pantry-group="'+i+'">'+pantryGroupIcon(i)+'<span>'+esc(g)+'</span><b aria-label="В кладовой: '+owned+' из '+total+'">'+owned+' / '+total+'</b><span class="pantry-chevron" aria-hidden="true">›</span></button>'}).join('')+'</div>';
 }
 function refreshPantryStock(){let e=$('#pantry-stock-content');if(e)e.innerHTML=pantryStockMarkup();let c=$('#pantry-count');if(c)c.textContent=String(pantry.length)}
-function openPantryGroup(i){if(!pantryGroupOrder[i])return;pantryScreen='stock';pantryStockGroup=pantryGroupOrder[i];pantryStockQuery='';pantryEditorLimit=24;render();window.scrollTo(0,0)}
-function pantryBack(){pantryScreen='stock';pantryStockGroup='';pantryStockQuery='';pantryEditorLimit=24;render();window.scrollTo(0,0)}
-function openPantryAdd(){pantryScreen='add';pantryEditorQuery=pantryStockQuery;pantryEditorGroup=pantryStockGroup;pantryEditorLimit=24;pantryNotice='';render();window.scrollTo(0,0)}
+function openPantryGroup(i){if(!pantryGroupOrder[i])return;pantryScreen='stock';pantryStockGroup=pantryGroupOrder[i];pantryStockQuery='';render();window.scrollTo(0,0)}
+function pantryBack(){pantryScreen='stock';pantryStockGroup='';pantryStockQuery='';render();window.scrollTo(0,0)}
+function openPantryAdd(){pantryScreen='add';pantryEditorQuery=pantryStockQuery;pantryEditorGroup=pantryStockGroup;pantryNotice='';render();window.scrollTo(0,0)}
 function finishPantryAdd(){pantryScreen='stock';pantryStockQuery='';render();window.scrollTo(0,0)}
 function openPantryRecipes(){resetFilters();if(tab!=='Мои продукты'){go('Мои продукты')}pantryScreen='recipes';pantryRecipeLimit=24;pantryRecipeSignature='';render();window.scrollTo(0,0)}
 function pantryPage(){
@@ -384,17 +384,17 @@ function pantryPage(){
   list();renderResumeBanner();return;
  }
  if(pantryScreen==='add'){
-  v.innerHTML='<button class="pantry-back" data-pantry-action="done">← Кладовая</button><section class="page-heading pantry-heading"><h2>Добавить продукты</h2><p><span id="pantry-count">'+pantry.length+'</span> продуктов в кладовой</p></section><section class="panel pantry-picker"><div class="pantry-search"><input type="search" id="panq" placeholder="Найти продукт" aria-label="Найти продукт" value="'+esc(pantryEditorQuery)+'" data-pantry-search="add"><select aria-label="Группа продуктов" id="pantry-group" data-pantry-select="group"><option value="">Все группы</option>'+options(pantryGroupOrder,pantryEditorGroup)+'</select></div><p id="pantry-notice" class="pantry-notice" role="status" aria-live="polite"></p><div id="chips" class="pantry-product-list"></div><button type="button" class="pantry-more" id="pantry-more" data-pantry-more="add">Показать ещё</button><div class="pantry-picker-done"><button class="primary" data-pantry-action="done">Готово ✓</button></div></section>';
+  v.innerHTML='<button class="pantry-back" data-pantry-action="done">← Кладовая</button><section class="page-heading pantry-heading"><h2>Добавить продукты</h2><p><span id="pantry-count">'+pantry.length+'</span> продуктов в кладовой</p></section><section class="panel pantry-picker"><div class="pantry-search"><input type="search" id="panq" placeholder="Найти продукт" aria-label="Найти продукт" value="'+esc(pantryEditorQuery)+'" data-pantry-search="add"><select aria-label="Группа продуктов" id="pantry-group" data-pantry-select="group"><option value="">Все группы</option>'+options(pantryGroupOrder,pantryEditorGroup)+'</select></div><p id="pantry-notice" class="pantry-notice" role="status" aria-live="polite"></p><p id="pantry-available-count" class="pantry-available-count"></p><div id="chips" class="pantry-product-list"></div><div class="pantry-picker-done"><button class="primary" data-pantry-action="done">Готово ✓</button></div></section>';
   chips();return;
  }
- v.innerHTML=(pantryStockGroup?'<button class="pantry-back" onclick="pantryBack()">← Кладовая</button>':'')+'<section class="page-heading pantry-heading pantry-stock-heading"><div><h2>'+esc(pantryStockGroup||'Моя кладовая')+'</h2><p><span id="pantry-count">'+pantry.length+'</span> продуктов дома</p></div><button class="primary pantry-add-main" data-pantry-action="add">＋ Добавить</button></section><input class="pantry-stock-search" type="search" aria-label="Поиск в моих запасах" placeholder="Найти продукт" value="'+esc(pantryStockQuery)+'" data-pantry-search="stock"><p class="pantry-stock-label">'+(pantryStockGroup?'МОИ ПРОДУКТЫ':'МОИ ЗАПАСЫ')+'</p><div class="panel pantry-stock-panel" id="pantry-stock-content">'+pantryStockMarkup()+'</div><button class="primary pantry-cook" onclick="openPantryRecipes()">Что приготовить из моих продуктов?</button>';
+ v.innerHTML=(pantryStockGroup?'<button class="pantry-back" onclick="pantryBack()">← Кладовая</button>':'')+'<section class="page-heading pantry-heading pantry-stock-heading"><div><h2>'+esc(pantryStockGroup||'Моя кладовая')+'</h2><p><span id="pantry-count">'+pantry.length+'</span> продуктов дома</p></div><button class="primary pantry-add-main" data-pantry-action="add">＋ Добавить</button></section><input class="pantry-stock-search" type="search" aria-label="Поиск в моих запасах" placeholder="Найти продукт" value="'+esc(pantryStockQuery)+'" data-pantry-search="stock"><p class="pantry-stock-label">'+(pantryStockGroup?'МОИ ПРОДУКТЫ':'МОИ ЗАПАСЫ · '+allIng.filter(n=>!basic.includes(n)).length+' В КАТАЛОГЕ')+'</p><div class="panel pantry-stock-panel" id="pantry-stock-content">'+pantryStockMarkup()+'</div><button class="primary pantry-cook" onclick="openPantryRecipes()">Что приготовить из моих продуктов?</button>';
 }
 chips=function(){
  if(pantryScreen!=='add')return;
- const items=pantryCandidates('add',pantryEditorQuery,pantryEditorGroup),shown=items.slice(0,pantryEditorLimit);
- $('#pantry-count').textContent=String(pantry.length);$('#pantry-notice').textContent=pantryNotice||(pantryEditorQuery?'Найдено: '+items.length:'Часто используемые продукты — сначала');
+ const items=pantryCandidates('add',pantryEditorQuery,pantryEditorGroup),shown=items;
+ $('#pantry-count').textContent=String(pantry.length);$('#pantry-notice').textContent=pantryNotice||'';$('#pantry-available-count').textContent=(pantryEditorQuery?'Найдено: ':'Доступно для добавления: ')+items.length+' · полный список';
  $('#chips').innerHTML=shown.length?pantryProductRows(shown,'add'):'<p class="muted pantry-empty">Нет доступных продуктов по этому запросу. Измените поиск или группу.</p>';
- $('#pantry-more').hidden=items.length<=shown.length;$('#pantry-more').textContent='Показать ещё · '+shown.length+' из '+items.length;
+
 };
 function pantryAdd(i){const n=allIng[i];if(typeof n!=='string'||basic.includes(n)||pantry.includes(n))return;pantry.push(n);save('pantry',pantry);pantryNotice='Добавлено: '+ingredientLabel(n);if(pantryScreen==='add')chips();else refreshPantryStock()}
 removePan=function(j){if(!Number.isInteger(j)||j<0||j>=pantry.length)return;pantry.splice(j,1);save('pantry',pantry);refreshPantryStock()};
@@ -408,17 +408,17 @@ function pantryClick(event){
  if(d.pantryAdd!==undefined){pantryAdd(Number(d.pantryAdd));return}
  if(d.pantryRemove!==undefined){removePan(Number(d.pantryRemove));return}
  if(d.pantryGroup!==undefined){openPantryGroup(Number(d.pantryGroup));return}
- if(d.pantryMore!==undefined){pantryEditorLimit+=24;if(d.pantryMore==='stock')refreshPantryStock();else chips();return}
+
  if(d.pantryAction==='add'){openPantryAdd();return}
  if(d.pantryAction==='done')finishPantryAdd();
 }
 function pantryInput(event){
  const e=event.target;if(tab!=='Мои продукты')return;
- if(e.dataset.pantrySearch==='stock'){pantryStockQuery=e.value;pantryEditorLimit=24;refreshPantryStock()}
- if(e.dataset.pantrySearch==='add'){pantryEditorQuery=e.value;pantryEditorLimit=24;pantryNotice='';chips()}
+ if(e.dataset.pantrySearch==='stock'){pantryStockQuery=e.value;refreshPantryStock()}
+ if(e.dataset.pantrySearch==='add'){pantryEditorQuery=e.value;pantryNotice='';chips()}
 }
 function pantryChange(event){
- const e=event.target;if(tab==='Мои продукты'&&e.dataset.pantrySelect==='group'){pantryEditorGroup=e.value;pantryEditorLimit=24;pantryNotice='';chips()}
+ const e=event.target;if(tab==='Мои продукты'&&e.dataset.pantrySelect==='group'){pantryEditorGroup=e.value;pantryNotice='';chips()}
 }
 $('#view').addEventListener('click',pantryClick);
 $('#view').addEventListener('input',pantryInput);

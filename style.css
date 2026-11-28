@@ -128,3 +128,7 @@ main{max-width:1180px;padding-top:12px}nav{background:var(--surface);border:1px 
 @media(min-width:800px){.surprise-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:center}.surprise-heading{grid-row:1/4;align-self:start;margin:0}.surprise-controls,.surprise-stock,.surprise-pick{grid-column:2}.surprise-result{grid-column:1/-1}}
 @media(max-width:650px){.surprise-card{padding:16px;border-radius:16px;margin:12px 0 18px}.surprise-heading h2{font-size:24px}.surprise-art{width:70px;height:70px}.surprise-heading{gap:7px;margin-bottom:12px}.surprise-controls{gap:7px}.surprise-controls select{font-size:12px;padding:8px 5px}.surprise-dish{padding:13px}.home-shortcuts button{flex-direction:row;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.surprise-dish,.surprise-empty{animation:none}}
+
+/* 0.32.10: expose the complete product catalog, not only the first page. */
+.pantry-category b{white-space:nowrap;font-size:12px;font-weight:650}.pantry-available-count{font-size:13px;font-weight:650;color:var(--secondary);margin:7px 0 10px}.pantry-picker .pantry-notice:empty{display:none}.pantry-picker .pantry-product-list{max-height:min(56vh,480px);overflow:auto;overscroll-behavior:contain}.pantry-picker-done{position:static}.pantry-stock-items{max-height:none;overflow:visible}
+@media(max-width:650px){.pantry-picker .pantry-product-list{max-height:min(51dvh,460px)}.pantry-category{gap:7px}.pantry-category b{padding:3px 6px}}
