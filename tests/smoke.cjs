@@ -110,6 +110,9 @@ async function runSmoke(codes){
  "menu[0].p=mp*2;check(addMenuPurchases(true)>0&&recipePurchaseAmount(scalable,sj)===oldMenuPart*2,'increased menu portions top up recipe quantities');",
  "menu[0].p=mp;check(addMenuPurchases(true)===0&&recipePurchaseAmount(scalable,sj)===oldMenuPart*2,'smaller menu never silently deletes purchases');",
  "tab='Меню';render();check($('#view').innerHTML.includes('Общие ингредиенты')&&$('#view').innerHTML.includes('Добавить недостающее в покупки'),'menu page renders grouped courses and grocery plan');",
+ "check(encyclopedia.length===12&&encyclopedia.every(a=>a.sections.length>=3),'twelve practical school articles');",
+ "check(schoolLinks({ing:[{n:'крахмал'},{n:'курица'}],steps:['Обжарьте во фритюре.']}).map(i=>encyclopedia[i].title).includes('Как сохранить хруст после глазирования'),'recipe technique links relevant school article');",
+ "const schoolR=recipes.find(r=>schoolLinks(r).length);current=schoolR;step=-1;const schoolId=current.id;showRecipeSchool(schoolLinks(current)[0]);check($('#ingredient-modal').open&&$('#ingredient-detail').innerHTML.includes('Вернуться к рецепту'),'school opens without replacing recipe');closeIngredientInfo();check(current.id===schoolId&&step===-1,'school close preserves recipe');",
  "return {passed,recipeCount:recipes.length,ingredientCount:allIng.length,notices:[]};"
  ].join('\n');
  const run=new Function('document','localStorage','window','navigator','setInterval','clearInterval','alert','confirm',codes.join('\n')+'\nreturn (async()=>{'+checks+'})()');
