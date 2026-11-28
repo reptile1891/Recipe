@@ -55,6 +55,16 @@ async function runSmoke(codes){
  "check(groupIngredient({n:'соль',group:'Маринад'},current)==='Маринад','recipe ingredient group retained');",
  "check(compareCoverage({total:6,exact:5,alt:0,missing:[{}]},{total:3,exact:2,alt:0,missing:[{}]})<0,'near-match coverage tie-break');",
  "step=-1;checkIngredient(2,true);check(cookingSession.step===0&&cookingSession.prepared.includes(2)&&JSON.parse(localStorage.getItem('asia-cooking-session')).prepared.includes(2),'preparation updates existing session from recipe card');",
+ "pantry=['светлый соевый соус','тёмный соевый соус','соевый соус'];tab='Мои продукты';resetFilters();pantryEditorMode='';render();check($('#view').innerHTML.includes('id=\"pantry-editor\" hidden')&&!$('#view').innerHTML.includes('id=\"selected\"'),'compact pantry hides editor and removes permanent selected list');",
+ "check(!pantryCandidates('add','соевый соус').some(n=>pantry.includes(n))&&pantryCandidates('manage','соевый соус').length===3,'added products excluded from add search and present in management');",
+ "check(!pantryCandidates('add','').includes('вода')&&pantryCandidates('add','соль').includes('соль'),'water excluded from add catalog');",
+ "setPantryEditor('add');pantryEditorQuery='чеснок';chips();const garlicIndex=allIng.indexOf('чеснок');check(garlicIndex>=0&&$('#chips').innerHTML.includes('pantryAdd('+garlicIndex+')'),'search row has add action');",
+ "pantryAdd(garlicIndex);check(pantry.includes('чеснок')&&!pantryCandidates('add','чеснок').includes('чеснок')&&!$('#chips').innerHTML.includes('pantryAdd('+garlicIndex+')')&&JSON.parse(localStorage.getItem('asia-pantry')).includes('чеснок'),'adding immediately removes row and persists');",
+ "const size=pantry.length;pantryAdd(garlicIndex);check(pantry.length===size,'repeated add cannot remove or duplicate a product');",
+ "setPantryEditor('manage');check($('#chips').innerHTML.includes('removePan('+pantry.indexOf('чеснок')+')'),'selected products editable only in management');removePan(pantry.indexOf('чеснок'));check(!pantry.includes('чеснок')&&pantryCandidates('add','чеснок').includes('чеснок'),'removed product returns to catalog');",
+ "setPantryEditor('');check($('#pantry-editor').hidden===true,'done closes product editor');",
+ "setPantryMatch('all');check(($('#results').innerHTML.match(/<article class=\"tile\">/g)||[]).length===24&&$('#results').innerHTML.includes('Показать ещё'),'pantry recipes limited to first page');pantryRecipeLimit+=24;list();check(($('#results').innerHTML.match(/<article class=\"tile\">/g)||[]).length===48,'more recipes extends current page');",
+ "setPantryMatch('near');check(pantryRecipeLimit===24&&$('#results').innerHTML.includes('aria-pressed=\"true\" onclick=\"setPantryMatch(\\'near\\')\"'),'filter changes reset page and selected match state');",
  "return {passed,recipeCount:recipes.length,ingredientCount:allIng.length,notices:[]};"
  ].join('\n');
  const run=new Function('document','localStorage','window','navigator','setInterval','clearInterval','alert','confirm',codes.join('\n')+'\nreturn (async()=>{'+checks+'})()');
