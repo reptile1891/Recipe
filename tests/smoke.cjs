@@ -119,6 +119,11 @@ async function runSmoke(codes){
  "tab='Мои данные';render();const saved29=JSON.stringify(pantry);await previewDeviceCopy({size:10,text:async()=>JSON.stringify({...snap29,pantry:['соль']})});check(pendingDeviceCopy&&JSON.stringify(pantry)===saved29&&$('#view').innerHTML.includes('В файле'),'preview shows counts without replacing existing data');",
  "await applyDeviceCopy();check(!pendingDeviceCopy&&pantry.length===1&&pantry[0]==='соль','explicit restore applies previewed copy');",
  "await previewDeviceCopy({size:1,text:async()=>'{'});check(!pendingDeviceCopy&&deviceCopyError&&pantry.includes('соль'),'invalid preview cannot modify user data');",
+ "check(matchesRecipe(recipes.find(r=>r.id===1001),'МАПО, ТОФУ!')&&matchesRecipe(recipes.find(r=>r.id===1001),'麻婆豆腐'),'search punctuation and Chinese characters');",
+ "const q32=recipeQuery('свинина с грибами до 30 минут');check(q32.max===30&&q32.tokens.join(',')==='свинин,гриб','natural search words and duration');",
+ "check(recipes.filter(r=>matchesRecipe(r,'до 30 минут')).length===recipes.filter(r=>r.m<=30).length&&recipeQuery('до 1 часа').max===60,'duration search matches numeric recipe time');",
+ "check(recipes.some(r=>matchesRecipe(r,'во фритюре'))&&recipes.some(r=>matchesRecipe(r,'на пару')),'technique search finds real recipes');",
+ "check(recipeSearchRank(recipes.find(r=>r.id===1001),'мапо тофу')>recipeSearchRank(recipes.find(r=>r.id===1211),'мапо тофу'),'name matches receive priority');",
  "return {passed,recipeCount:recipes.length,ingredientCount:allIng.length,notices:[]};"
  ].join('\n');
  const run=new Function('document','localStorage','window','navigator','setInterval','clearInterval','alert','confirm',codes.join('\n')+'\nreturn (async()=>{'+checks+'})()');
