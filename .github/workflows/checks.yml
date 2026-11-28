@@ -1,0 +1,26 @@
+name: Recipe checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Application regression
+        run: node tests/smoke.cjs
+      - name: PWA regression
+        run: node tests/pwa.cjs
+      - name: Single HTML build
+        run: |
+          python3 build.py
+          test -s vkus_azii.html
