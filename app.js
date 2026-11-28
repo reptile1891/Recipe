@@ -406,4 +406,31 @@ function toggleInfoPurchase(){if(!current||ingredientInfoIndex<0)return;toggleRe
 
 $('#ingredient-modal')?.addEventListener('close',()=>{ingredientInfoIndex=-1;ingredientInfoFull=false});
 $('#modal').addEventListener('close',closeIngredientInfo);
+
+// 0.24: grocery workflow — grouped shopping and explicit transfer of checked items.
+function shoppingGroups(done=false){
+ const groups=new Map(pantryGroupOrder.map(g=>[g,[]]));
+ shopping.forEach((x,j)=>{if(!!x.done!==done)return;const g=ingredientGroup(x.n);(groups.get(g)||groups.get('Прочее')).push({x,j})});
+ return [...groups].filter(([,rows])=>rows.length).map(([g,rows])=>[g,rows.sort((a,b)=>ingredientLabel(a.x.n).localeCompare(ingredientLabel(b.x.n),'ru'))]);
+}
+function transferPurchased(){
+ const done=shopping.filter(x=>x.done);if(!done.length)return 0;
+ const known=new Set(allIng),added=new Set(pantry);for(const x of done){const n=ingredientKey(x.n);if(known.has(n)&&!basic.includes(n))added.add(n)}
+ const moved=done.filter(x=>known.has(ingredientKey(x.n))||basic.includes(ingredientKey(x.n)));
+ pantry=[...added];shopping=shopping.filter(x=>!moved.includes(x));save('pantry',pantry);save('shopping',shopping);return moved.length;
+}
+function transferPurchasedUI(){const count=transferPurchased();render();if(count)alert('Перенесено позиций в кладовую: '+count+'. Количество запасов не учитывается.')}
+function shoppingRow(x,j){return '<div class="shopping-row"><label><input type="checkbox" '+(x.done?'checked ':'')+'onchange="setShoppingDone('+j+',this.checked);render()"><span>'+esc(ingredientLabel(x.n))+'</span></label><b>'+fmt(x.q)+' '+esc(x.u)+'</b><button aria-label="Удалить '+esc(ingredientLabel(x.n))+'" onclick="shopping.splice('+j+',1);save(\'shopping\',shopping);render()">×</button></div>'}
+function shoppingSection(done){return shoppingGroups(done).map(([g,rows])=>'<section class="panel shopping-group"><h3>'+esc(g)+'</h3>'+rows.map(({x,j})=>shoppingRow(x,j)).join('')+'</section>').join('')}
+function shoppingPage(){
+ const done=shopping.filter(x=>x.done).length,pending=shopping.length-done;
+ $('#view').innerHTML='<section class="page-heading"><h2>Покупки</h2><p>Осталось купить: '+pending+' · отмечено: '+done+'</p></section>'+
+ (done?'<div class="panel shopping-transfer"><button class="primary" onclick="transferPurchasedUI()">Перенести купленное в кладовую</button><small class="muted">Отмеченные позиции уйдут из покупок. Неотмеченные останутся.</small></div>':'')+
+ (pending?shoppingSection(false):'<div class="panel muted">'+(done?'Все позиции отмечены.':'Список пока пуст. Добавьте продукты из рецепта или меню.')+'</div>')+
+ (done?'<details class="advanced" open><summary>Куплено · '+done+'</summary>'+shoppingSection(true)+'</details>':'')+
+ '<div class="line"><button onclick="resetFilters();go(\'Рецепты\')">К рецептам</button>'+(shopping.length?'<button onclick="if(confirm(\'Очистить весь список покупок?\')){shopping=[];save(\'shopping\',shopping);render()}">Очистить список</button>':'')+'</div><details class="panel shopping-backup"><summary>Перенос данных</summary><button onclick="backup()">Скачать резервную копию</button> <label class="importlabel">Восстановить<input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></label></details>';
+ $('#view').dataset.page=tab;renderResumeBanner();
+}
+const render23=render;render=function(){if(tab==='Покупки'){shoppingPage();return}render23()};
+
 normalizeMenu();nav();render();
