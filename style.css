@@ -47,3 +47,6 @@ body{line-height:1.55}button,input,select{min-height:44px}button:focus-visible,i
 
 /* 0.26 menu */
 .menu-course h3,.menu-groceries h3{margin:0 0 8px;color:var(--accent);font-size:17px}.menu-groceries{margin-top:16px}.menu-groceries>.primary{width:100%;margin-bottom:12px}.menu-groceries summary{cursor:pointer;font-weight:600}.menu-course .menurow .line{flex-shrink:0}.menu-course .linklike{flex:1;min-width:0;overflow-wrap:anywhere}.menu-course .menurow b{white-space:nowrap;font-size:13px}
+
+/* 0.29 device transfer */
+.device-preview table{width:100%;border-collapse:collapse;font-size:14px}.device-preview th,.device-preview td{padding:9px 5px;text-align:left;border-bottom:1px solid var(--border)}.device-preview th:nth-child(n+2),.device-preview td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}.device-preview{margin-top:12px}.device-preview .line{margin-top:12px}
