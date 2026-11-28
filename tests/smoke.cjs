@@ -105,6 +105,11 @@ async function runSmoke(codes){
  "check(Object.keys(ingredientProfiles).length===28&&Object.values(ingredientProfiles).every(p=>p.original&&p.taste&&p.use&&p.distinction&&p.storage),'28 complete priority ingredient profiles');",
  "check(ingredientGuideBody('лаочоу',true).includes('Хранение:')&&ingredientGuideBody('лаочоу',true).includes('Не перепутать:')&&!ingredientGuideBody('лаочоу',false).includes('Хранение:'),'shared guide full and compact profiles');",
  "check(Object.keys(ingredientProfiles).every(n=>allIng.includes(ingredientKey(n))),'profiles refer to existing canonical ingredients');",
+ "pantry=[];shopping=[];menu=[{id:scalable.id,p:scalable.baseP||2},{id:other.id,p:other.baseP||2}];normalizeMenu();check(menuSummary().dishes===2&&menuSummary().products>0&&menuCourses().flatMap(x=>x[1]).length===2,'menu groups actual dishes and unique ingredients');",
+ "const mp=menu[0].p;setRecipePurchase(scalable,sj,mp,true);const oldMenuPart=recipePurchaseAmount(scalable,sj);check(addMenuPurchases(true)>0&&recipePurchaseAmount(scalable,sj)===oldMenuPart&&addMenuPurchases(true)===0,'menu shopping does not duplicate recipe or previous menu additions');",
+ "menu[0].p=mp*2;check(addMenuPurchases(true)>0&&recipePurchaseAmount(scalable,sj)===oldMenuPart*2,'increased menu portions top up recipe quantities');",
+ "menu[0].p=mp;check(addMenuPurchases(true)===0&&recipePurchaseAmount(scalable,sj)===oldMenuPart*2,'smaller menu never silently deletes purchases');",
+ "tab='Меню';render();check($('#view').innerHTML.includes('Общие ингредиенты')&&$('#view').innerHTML.includes('Добавить недостающее в покупки'),'menu page renders grouped courses and grocery plan');",
  "return {passed,recipeCount:recipes.length,ingredientCount:allIng.length,notices:[]};"
  ].join('\n');
  const run=new Function('document','localStorage','window','navigator','setInterval','clearInterval','alert','confirm',codes.join('\n')+'\nreturn (async()=>{'+checks+'})()');
