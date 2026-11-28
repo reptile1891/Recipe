@@ -1,5 +1,5 @@
-/* 0.32.3: complete local snapshot; change cache version and asset list on every release. */
-const CACHE='vkus-azii-0323',PREFIX='vkus-azii-';
+/* 0.32.4: complete local snapshot; change cache version and asset list on every release. */
+const CACHE='vkus-azii-0324',PREFIX='vkus-azii-';
 const ASSETS=[
   "./",
   "index.html",
@@ -9,16 +9,16 @@ const ASSETS=[
   "style.css?v=031",
   "data/recipes.js",
   "data/recipes/thailand.js?v=0323",
-  "data/recipes/vietnam.js",
-  "data/recipes/indonesia.js",
-  "data/recipes/malaysia.js",
-  "data/recipes/philippines.js",
-  "data/recipes/singapore.js",
-  "data/recipes/laos.js",
-  "data/recipes/cambodia.js",
-  "data/recipes/myanmar.js",
+  "data/recipes/vietnam.js?v=0324",
+  "data/recipes/indonesia.js?v=0324",
+  "data/recipes/malaysia.js?v=0324",
+  "data/recipes/philippines.js?v=0324",
+  "data/recipes/singapore.js?v=0324",
+  "data/recipes/laos.js?v=0324",
+  "data/recipes/cambodia.js?v=0324",
+  "data/recipes/myanmar.js?v=0324",
   "data/recipes/south-korea.js?v=0322",
-  "data/recipes/north-korea.js",
+  "data/recipes/north-korea.js?v=0324",
   "data/recipes/china.js?v=018",
   "data/ingredients.js?v=025",
   "data/encyclopedia.js?v=027",
