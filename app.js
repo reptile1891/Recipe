@@ -107,8 +107,8 @@ const render09=render;render=function(){if(tab==='Главная'){home();return
 
 function openEncyclopedia(){tab='Энциклопедия';nav();render();window.scrollTo(0,0)}
 function showArticle(i){const a=encyclopedia[i];if(!a)return;$('#view').innerHTML=`<button onclick="openEncyclopedia()">← Все статьи</button><article class="panel" style="margin-top:12px"><span class="tag">${esc(a.category)}</span><h2>${esc(a.title)}</h2>${a.sections.map(s=>`<h3>${esc(s[0])}</h3><p style="line-height:1.6">${esc(s[1])}</p>`).join('')}</article>`}
-const home10=home;home=function(){home10();$('#view').insertAdjacentHTML('beforeend',`<h2 class="sectiontitle">Кулинарная энциклопедия</h2><div class="quickgrid"><button onclick="openEncyclopedia()">Техники и советы · ${encyclopedia.length} статей</button><button onclick="resetFilters();kind='Соусы и заготовки';go('Рецепты')">Домашние соусы и заготовки</button></div>`)};
-const render10=render;render=function(){if(tab==='Энциклопедия'){$('#view').innerHTML=`<h2 class="sectiontitle">Кулинарная энциклопедия</h2><p class="muted">Практические ориентиры для домашней кухни.</p><div class="quickgrid">${encyclopedia.map((a,i)=>`<button onclick="showArticle(${i})"><small>${esc(a.category)}</small><br><strong>${esc(a.title)}</strong></button>`).join('')}</div>`;return}render10();if(tab==='Справочник')$('#view').insertAdjacentHTML('afterbegin','<button style="margin-bottom:12px" onclick="openEncyclopedia()">Кулинарная энциклопедия →</button>')};
+const home10=home;home=function(){home10();$('#view').insertAdjacentHTML('beforeend',`<h2 class="sectiontitle">Кулинарная школа</h2><div class="quickgrid"><button onclick="openEncyclopedia()">Техники и советы · ${encyclopedia.length} статей</button><button onclick="resetFilters();kind='Соусы и заготовки';go('Рецепты')">Домашние соусы и заготовки</button></div>`)};
+const render10=render;render=function(){if(tab==='Энциклопедия'){$('#view').innerHTML=`<h2 class="sectiontitle">Кулинарная энциклопедия</h2><p class="muted">Практические ориентиры для домашней кухни.</p><div class="quickgrid">${encyclopedia.map((a,i)=>`<button onclick="showArticle(${i})"><small>${esc(a.category)}</small><br><strong>${esc(a.title)}</strong></button>`).join('')}</div>`;return}render10();if(tab==='Справочник')$('#view').insertAdjacentHTML('afterbegin','<button style="margin-bottom:12px" onclick="openEncyclopedia()">Кулинарная школа →</button>')};
 
 let menu=load('menu',[]),history=load('history',[]),ratings=load('ratings',{});
 if(!Array.isArray(menu))menu=[];menu=menu.filter(x=>x&&Number.isInteger(x.id)&&Number.isFinite(x.p)&&x.p>0);if(!Array.isArray(history))history=[];history=history.filter(x=>x&&Number.isInteger(x.id)&&Number.isFinite(x.p)&&typeof x.date==='string');if(!ratings||typeof ratings!=='object'||Array.isArray(ratings))ratings={};
@@ -458,5 +458,26 @@ menuPage=function(){
  '<div class="line"><button class="primary" onclick="resetFilters();go(\'Рецепты\')">＋ Добавить блюда</button>'+(groups.length?'<button onclick="if(confirm(\'Очистить меню? Покупки останутся.\')){menu=[];save(\'menu\',menu);render()}">Очистить меню</button>':'')+'</div>'+
  (items.length?'<section class="panel menu-groceries"><h3>Общие ингредиенты</h3><p class="muted">Наличие без учёта веса. В покупках уже добавленные количества сохраняются; увеличение порций добавляет только недостающий вклад рецепта.</p><button class="primary" onclick="menuShop()">Добавить недостающее в покупки</button><details open><summary>Продукты · '+stats.products+' · замен: '+stats.alternatives+'</summary><ul class="ingredients">'+items.filter(i=>!basic.includes(ingredientKey(i.n))).map(i=>{let a=available(i);return '<li class="line"><span>'+esc(ingredientLabel(i.n))+' <small class="'+(a.type===0?'warn':'muted')+'">'+(a.type===2?'есть дома':a.type===1?'замена: '+esc(ingredientLabel(a.alt)):'нужно купить')+'</small></span><b>'+fmt(i.q)+' '+esc(i.u)+'</b></li>'}).join('')+'</ul></details><small class="muted">При уменьшении меню ранее добавленные покупки автоматически не удаляются. Проверьте список покупок.</small></section>':'');
 };
+
+
+// 0.27: practical school linked directly from recipes.
+function schoolLinks(r){
+ const stepText=normalizeText(r.steps.join(' ')),names=new Set(),ing=r.ing.map(i=>ingredientKey(i.n)).join(' ');
+ if(/вок|обжар|жарь|жарьте/.test(stepText))names.add('Жарка в воке');
+ if(/фритюр|двойн.*обжар/.test(stepText))names.add('Хрустящая курица во фритюре');
+ if(/фритюр/.test(stepText)&&/куриц|курин/.test(ing))names.add('Как сохранить хруст после глазирования');
+ if(/крахмал/.test(ing))names.add('Крахмал: панировка, маринад и загущение');
+ if(/марин/.test(stepText)&&/говядин|свин|куриц|курин/.test(ing))names.add('Подготовка мяса для быстрой жарки');
+ if(/замес|раскат|тесто/.test(stepText))names.add('Тесто для лапши, пельменей и лепёшек');
+ if(/лапша|вермишель/.test(ing))names.add('Рисовая, яичная и крахмальная лапша');
+ if(/рис жасмин|клейкий рис/.test(ing))names.add('Рис жасмин и клейкий рис');
+ return [...names].map(n=>encyclopedia.findIndex(a=>a.title===n)).filter(i=>i>=0).slice(0,4);
+}
+function schoolArticleMarkup(a){return '<span class="tag">'+esc(a.category)+'</span><h2>'+esc(a.title)+'</h2>'+a.sections.map(s=>'<h3>'+esc(s[0])+'</h3><p style="line-height:1.6">'+esc(s[1])+'</p>').join('')+(a.sources?.length?'<h3>Материалы для чтения</h3>'+a.sources.map(u=>'<p><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a></p>').join(''):'')}
+showArticle=function(i){const a=encyclopedia[i];if(!a)return;$('#view').innerHTML='<button onclick="openEncyclopedia()">← Все статьи</button><article class="panel" style="margin-top:12px;overflow-wrap:anywhere">'+schoolArticleMarkup(a)+'</article>'};
+function showRecipeSchool(i){const a=encyclopedia[i];if(!a)return;ingredientInfoIndex=-1;ingredientInfoFull=false;$('#ingredient-detail').innerHTML='<div class="line"><small class="muted">Кулинарная школа</small><button onclick="closeIngredientInfo()">Закрыть ×</button></div><div style="overflow-wrap:anywhere">'+schoolArticleMarkup(a)+'</div><button class="primary ingredient-info-primary" onclick="closeIngredientInfo()">Вернуться к рецепту</button>';if(!$('#ingredient-modal').open)$('#ingredient-modal').showModal()}
+function schoolButtons(r){return schoolLinks(r).map(i=>'<button class="linklike" onclick="showRecipeSchool('+i+')">'+esc(encyclopedia[i].title)+' →</button>').join('')}
+const detail26=detail;detail=function(){detail26();if(step>=0||!current)return;const links=schoolButtons(current);if(!links)return;const e=document.createElement('section');e.className='panel';e.innerHTML='<h3>Кулинарная школа</h3><div class="quickgrid">'+links+'</div>';$('#detail').append(e)};
+const home26=home;home=function(){home26();$('#view').insertAdjacentHTML('beforeend','<h2 class="sectiontitle">Кулинарная школа</h2><button class="primary" onclick="openEncyclopedia()">Технологии и советы →</button>')};
 
 normalizeMenu();nav();render();
