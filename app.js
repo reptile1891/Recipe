@@ -104,7 +104,7 @@ const navIcons={'Главная':uiIcon('home'),'Рецепты':uiIcon('book'),
 let productFilter='',heatFilter='',effortFilter='',guideGroup='',panGroup='';
 const ingredientGroups=['Мясо и птица','Рыба и морепродукты','Овощи и зелень','Рис, лапша и мука','Соусы и пасты','Специи и приправы','Соевые продукты','Прочее'];
 function ingredientGroup(n){
- n=ingredientKey(n);let chinese=chinesePantry.find(p=>ingredientKey(p.n)===ingredientKey(n));if(chinese)return chinese.group;
+ n=ingredientKey(n);let chinese=chinesePantry.find(p=>ingredientKey(p.n)===ingredientKey(n));if(chinese)return chinese.group;if(Object.hasOwn(pantrySupplementGroups,n))return pantrySupplementGroups[n];
  if(/соус|паста|кочуджан|твендян|мисо|самбал|белачан|кечап|уксус|сироп|масло/.test(n))return 'Соусы и пасты';
  if(/кревет|рыб|анчоус|сом|кальмар|моллюск|краб/.test(n))return 'Рыба и морепродукты';
  if(/куриц|курин|свин|говяж|говядин|фарш|утка|баранин|барань|р[ёе]бра|козлятин|ослятин|голубь/.test(n))return 'Мясо и птица';
