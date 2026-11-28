@@ -42,6 +42,18 @@ async function runSmoke(codes){
  "const testBackup={fav:[1001],pantry:['лаочоу','темный соевый соус'],shopping:[{n:'яйцо',u:'шт',q:1},{n:'яйца',u:'шт.',q:2}],notes:{1001:'test'},menu:[{id:1211,p:3}],history:[{id:1001,p:4,date:'2026-11-28T00:00:00Z'}],ratings:{1001:5},cookingSession:{id:1211,p:3,step:1,prepared:[0,-1]},kitchenTimers:[{id:'restored',label:'timer',end:Date.now()+60000}]};",
  "await restore({text:async()=>JSON.stringify(testBackup)});check(fav[0]===1001&&pantry.length===1&&shopping[0].q===3&&menu[0].p===4&&cookingSession.p===4&&cookingSession.step===1&&cookingSession.prepared.length===1&&kitchenTimers.length===1&&kitchenTimers[0].id==='restored'&&ratings[1001]===5&&history.length===1,'backup restore schema and fixed portions');",
  "check(recipes.filter(r=>r.id>=1061&&r.id<=1070).every(r=>r.intro&&r.recipeAdvice&&r.storage&&r.equipment),'ten completed cards');",
+ "pantry=['соль','масло','темный соевый соус'].map(ingredientKey);const testR={ing:[{n:'вода',q:100,u:'мл'},{n:'соль',q:1,u:'г'},{n:'поваренная соль',q:2,u:'г'},{n:'лаочоу',q:1,u:'мл'},{n:'галангал',q:5,u:'г'},{n:'галангал',q:2,u:'г'}]};",
+ "check(coverage(testR).total===3&&coverage(testR).exact===2&&coverage(testR).missing.length===1&&coveragePercent(coverage(testR))===67,'pantry unique ingredients, water excluded');",
+ "pantry.push(ingredientKey('имбирь'));check(coverage(testR).alt===1&&coverage(testR).alternatives[0].alt==='имбирь'&&pantryMatch(coverage(testR),'ready')&&!pantryMatch(coverage(testR),'exact')&&!pantryMatch(coverage(testR),'near'),'alternative is distinct from exact and near');",
+ "pantry.push(ingredientKey('галангал'));check(pantryMatch(coverage(testR),'exact')&&!pantryMatch(coverage(testR),'ready'),'exact matches separate from substitutes');",
+ "check(ingredientKey('сушёные древесные грибы')===ingredientKey('чёрный древесный гриб')&&ingredientKey('белый древесный гриб')!==ingredientKey('чёрный древесный гриб')&&ingredientKey('ферментированная горчица яцай')===ingredientKey('ферментированная зелень яцай'),'fungus and yacai aliases preserve distinct products');",
+ "pantry=[];shopping=[];check(shoppingItems(testR.ing)===5&&shopping.find(i=>i.n==='соль').q===3&&shopping.find(i=>i.n==='галангал').q===7&&!shopping.some(i=>i.n==='вода'),'shopping sums duplicate ingredients by unit and excludes water');",
+ "pantry=['имбирь'];shopping=[];check(shoppingItems([{n:'галангал',q:5,u:'г'}])===1&&shopping[0].n==='галангал','shopping can explicitly include original despite substitute');",
+ "tab='Мои продукты';resetFilters();matchMode='near';list();check($('#results').innerHTML.includes('не хватает 1–2:')&&$('#results').innerHTML.includes('Найдено:'),'pantry counts and filter render');",
+ "current=recipes.find(r=>r.id===1001);portions=current.baseP;step=0;prepared=new Set();checkIngredient(0,true);checkIngredient(1,true);checkIngredient(1,false);check(cookingSession.prepared.length===1&&cookingSession.prepared[0]===0&&JSON.parse(localStorage.getItem('asia-cooking-session')).prepared[0]===0,'preparation persists during cooking');",
+ "check(prepChecklist(current).includes('checked')&&prepChecklist(current).includes('checkIngredient(1,this.checked)'),'step checklist renders prepared rows');",
+ "check(groupIngredient({n:'соль',group:'Маринад'},current)==='Маринад','recipe ingredient group retained');",
+ "check(compareCoverage({total:6,exact:5,alt:0,missing:[{}]},{total:3,exact:2,alt:0,missing:[{}]})<0,'near-match coverage tie-break');",
  "return {passed,recipeCount:recipes.length,ingredientCount:allIng.length,notices:[]};"
  ].join('\n');
  const run=new Function('document','localStorage','window','navigator','setInterval','clearInterval','alert','confirm',codes.join('\n')+'\nreturn (async()=>{'+checks+'})()');
