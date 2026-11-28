@@ -434,4 +434,29 @@ function shoppingPage(){
 }
 const render23=render;render=function(){if(tab==='Покупки'){shoppingPage();return}render23()};
 
+
+// 0.26: a multi-dish menu with a consolidated grocery plan.
+function menuCourse(r){const t=recipeType(r);if(/Суп/i.test(t))return 'Супы';if(/Салат|Закуска/i.test(t))return 'Закуски и салаты';if(/Десерт|Напиток/i.test(t))return 'Десерты и напитки';if(/Соус|Заготовк/i.test(t))return 'Соусы и заготовки';return 'Основные блюда и гарниры'}
+function menuCourses(){const groups=new Map(['Закуски и салаты','Супы','Основные блюда и гарниры','Соусы и заготовки','Десерты и напитки'].map(n=>[n,[]]));for(const x of menu){const r=recipes.find(r=>r.id===x.id);if(r)groups.get(menuCourse(r)).push({r,p:x.p})}return [...groups].filter(([,rows])=>rows.length)}
+function menuPurchasePlan(){
+ const result=[];for(const x of menu){const r=recipes.find(r=>r.id===x.id);if(!r)continue;for(let j=0;j<r.ing.length;j++){const i=r.ing[j],a=available(i),target=i.q*x.p/(r.baseP||2),have=recipePurchaseAmount(r,j);if(a.type!==2&&target>have+1e-8)result.push({r,j,p:x.p,target,have,a})}}return result;
+}
+function addMenuPurchases(includeAlternatives){
+ let count=0;for(const x of menuPurchasePlan()){if(x.a.type===1&&!includeAlternatives)continue;
+ if(x.have>0)setRecipePurchase(x.r,x.j,x.p,false);
+ if(setRecipePurchase(x.r,x.j,x.p,true))count++;
+ }return count;
+}
+menuShop=function(){const plan=menuPurchasePlan();if(!plan.length){alert('Новых недостающих продуктов нет. Проверьте количества дома.');return}const originals=plan.some(x=>x.a.type===1)&&confirm('Есть приближённые замены. Добавить также оригинальные продукты?');if(addMenuPurchases(originals))go('Покупки');else alert('Новых продуктов для добавления нет.')};
+function menuSummary(){const items=menuIngredients().filter(i=>!basic.includes(ingredientKey(i.n))),names=new Map();for(const i of items)names.set(ingredientKey(i.n),available(i).type);return {dishes:menuCourses().reduce((n,[,rows])=>n+rows.length,0),products:names.size,missing:[...names.values()].filter(v=>v===0).length,alternatives:[...names.values()].filter(v=>v===1).length}}
+menuPage=function(){
+ const items=menuIngredients(),stats=menuSummary(),groups=menuCourses(),plan=menuPurchasePlan();
+ $('#view').innerHTML='<section class="page-heading"><h2>Моё меню</h2><p>Соберите обед или ужин из нескольких блюд.</p></section>'+
+ '<div class="stats"><div class="stat"><b>'+stats.dishes+'</b>блюд</div><div class="stat"><b>'+stats.products+'</b>продуктов</div><div class="stat"><b>'+stats.missing+'</b>не хватает</div></div>'+
+ (menuNotice?'<p class="muted">'+esc(menuNotice)+'</p>':'')+
+ (groups.length?groups.map(([g,rows])=>'<section class="panel menu-course"><h3>'+esc(g)+'</h3>'+rows.map(({r,p})=>'<div class="menurow"><button class="linklike" onclick="openRecipe('+r.id+')">'+esc(recipeLabel(r))+'</button><div class="line"><button aria-label="Уменьшить порции" onclick="menuChange('+r.id+','+(p-(r.fixedPortions?r.baseP:1))+')">−</button><b>'+p+' порц.</b><button aria-label="Увеличить порции" onclick="menuChange('+r.id+','+(p+(r.fixedPortions?r.baseP:1))+')">+</button><button aria-label="Удалить блюдо" onclick="menuRemove('+r.id+')">×</button></div></div>').join('')+'</section>').join(''):'<div class="panel muted">Пока пусто. Откройте рецепт и добавьте его в меню.</div>')+
+ '<div class="line"><button class="primary" onclick="resetFilters();go(\'Рецепты\')">＋ Добавить блюда</button>'+(groups.length?'<button onclick="if(confirm(\'Очистить меню? Покупки останутся.\')){menu=[];save(\'menu\',menu);render()}">Очистить меню</button>':'')+'</div>'+
+ (items.length?'<section class="panel menu-groceries"><h3>Общие ингредиенты</h3><p class="muted">Наличие без учёта веса. В покупках уже добавленные количества сохраняются; увеличение порций добавляет только недостающий вклад рецепта.</p><button class="primary" onclick="menuShop()">Добавить недостающее в покупки</button><details open><summary>Продукты · '+stats.products+' · замен: '+stats.alternatives+'</summary><ul class="ingredients">'+items.filter(i=>!basic.includes(ingredientKey(i.n))).map(i=>{let a=available(i);return '<li class="line"><span>'+esc(ingredientLabel(i.n))+' <small class="'+(a.type===0?'warn':'muted')+'">'+(a.type===2?'есть дома':a.type===1?'замена: '+esc(ingredientLabel(a.alt)):'нужно купить')+'</small></span><b>'+fmt(i.q)+' '+esc(i.u)+'</b></li>'}).join('')+'</ul></details><small class="muted">При уменьшении меню ранее добавленные покупки автоматически не удаляются. Проверьте список покупок.</small></section>':'');
+};
+
 normalizeMenu();nav();render();
