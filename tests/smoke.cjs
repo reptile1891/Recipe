@@ -113,6 +113,12 @@ async function runSmoke(codes){
  "check(encyclopedia.length===12&&encyclopedia.every(a=>a.sections.length>=3),'twelve practical school articles');",
  "check(schoolLinks({ing:[{n:'крахмал'},{n:'курица'}],steps:['Обжарьте во фритюре.']}).map(i=>encyclopedia[i].title).includes('Как сохранить хруст после глазирования'),'recipe technique links relevant school article');",
  "const schoolR=recipes.find(r=>schoolLinks(r).length);current=schoolR;step=-1;const schoolId=current.id;showRecipeSchool(schoolLinks(current)[0]);check($('#ingredient-modal').open&&$('#ingredient-detail').innerHTML.includes('Вернуться к рецепту'),'school opens without replacing recipe');closeIngredientInfo();check(current.id===schoolId&&step===-1,'school close preserves recipe');",
+ "const snap29=JSON.parse(deviceText());check(snap29.format==='vkus-azii-backup'&&snap29.schema===1&&Array.isArray(snap29.shopping)&&Array.isArray(snap29.kitchenTimers)&&validateDeviceCopy(snap29)===snap29,'device copy includes all existing user fields and version metadata');",
+ "check(validateDeviceCopy({fav:[],shopping:[],pantry:[],notes:{}}).fav.length===0,'device preview supports old backup format');",
+ "let invalid29=false;try{validateDeviceCopy({format:'vkus-azii-backup',schema:99,fav:[],shopping:[],pantry:[],notes:{}})}catch{invalid29=true}check(invalid29,'unknown copy format rejected');",
+ "tab='Мои данные';render();const saved29=JSON.stringify(pantry);await previewDeviceCopy({size:10,text:async()=>JSON.stringify({...snap29,pantry:['соль']})});check(pendingDeviceCopy&&JSON.stringify(pantry)===saved29&&$('#view').innerHTML.includes('В файле'),'preview shows counts without replacing existing data');",
+ "await applyDeviceCopy();check(!pendingDeviceCopy&&pantry.length===1&&pantry[0]==='соль','explicit restore applies previewed copy');",
+ "await previewDeviceCopy({size:1,text:async()=>'{'});check(!pendingDeviceCopy&&deviceCopyError&&pantry.includes('соль'),'invalid preview cannot modify user data');",
  "return {passed,recipeCount:recipes.length,ingredientCount:allIng.length,notices:[]};"
  ].join('\n');
  const run=new Function('document','localStorage','window','navigator','setInterval','clearInterval','alert','confirm',codes.join('\n')+'\nreturn (async()=>{'+checks+'})()');
