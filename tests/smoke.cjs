@@ -54,6 +54,7 @@ async function runSmoke(codes){
  "check(prepChecklist(current).includes('checked')&&prepChecklist(current).includes('checkIngredient(1,this.checked)'),'step checklist renders prepared rows');",
  "check(groupIngredient({n:'соль',group:'Маринад'},current)==='Маринад','recipe ingredient group retained');",
  "check(compareCoverage({total:6,exact:5,alt:0,missing:[{}]},{total:3,exact:2,alt:0,missing:[{}]})<0,'near-match coverage tie-break');",
+ "step=-1;checkIngredient(2,true);check(cookingSession.step===0&&cookingSession.prepared.includes(2)&&JSON.parse(localStorage.getItem('asia-cooking-session')).prepared.includes(2),'preparation updates existing session from recipe card');",
  "return {passed,recipeCount:recipes.length,ingredientCount:allIng.length,notices:[]};"
  ].join('\n');
  const run=new Function('document','localStorage','window','navigator','setInterval','clearInterval','alert','confirm',codes.join('\n')+'\nreturn (async()=>{'+checks+'})()');
