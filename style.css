@@ -50,3 +50,9 @@ body{line-height:1.55}button,input,select{min-height:44px}button:focus-visible,i
 
 /* 0.29 device transfer */
 .device-preview table{width:100%;border-collapse:collapse;font-size:14px}.device-preview th,.device-preview td{padding:9px 5px;text-align:left;border-bottom:1px solid var(--border)}.device-preview th:nth-child(n+2),.device-preview td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}.device-preview{margin-top:12px}.device-preview .line{margin-top:12px}
+
+/* Keep the device-transfer form within the mobile viewport. */
+.importlabel{display:block;width:100%;max-width:100%;min-width:0}
+.importlabel input[type=file]{width:100%;min-width:0;max-width:100%}
+.device-preview table{table-layout:fixed;overflow-wrap:anywhere}
+.device-preview th:first-child,.device-preview td:first-child{width:50%}
