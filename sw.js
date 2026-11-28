@@ -1,12 +1,12 @@
-/* 0.28: complete local snapshot; change cache version and asset list on every release. */
-const CACHE='vkus-azii-028',PREFIX='vkus-azii-';
+/* 0.29: complete local snapshot; change cache version and asset list on every release. */
+const CACHE='vkus-azii-029',PREFIX='vkus-azii-';
 const ASSETS=[
   "./",
   "index.html",
   "manifest.webmanifest",
   "icons/192.png",
   "icons/512.png",
-  "style.css?v=026",
+  "style.css?v=029",
   "data/recipes.js",
   "data/recipes/thailand.js",
   "data/recipes/vietnam.js",
@@ -22,8 +22,8 @@ const ASSETS=[
   "data/recipes/china.js?v=018",
   "data/ingredients.js?v=025",
   "data/encyclopedia.js?v=027",
-  "app.js?v=028",
-  "pwa.js?v=028"
+  "app.js?v=029",
+  "pwa.js?v=029"
 ];
 const ROOT=self.registration.scope;
 const known=new Set(ASSETS.map(p=>new URL(p,ROOT).href));
