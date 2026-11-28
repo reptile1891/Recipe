@@ -29,6 +29,7 @@ const base = process.env.RECIPE_URL || 'http://127.0.0.1:8000/';
         const fastCards=await page.locator('#results .tile').count();
         assert.equal(fastCards,await page.evaluate(()=>recipes.filter(r=>r.m<=30).length));
         await page.locator('#q').fill('МАПО, ТОФУ!');
+        assert.equal(await page.evaluate(()=>q),'МАПО, ТОФУ!');
         assert.equal(await page.locator('#results .tile button[onclick^="openRecipe"]').first().getAttribute('onclick'),'openRecipe(1001)');
         await page.locator('#nav button').filter({hasText:'Главная'}).click();
         await page.locator('#homeq').fill('麻婆豆腐');
