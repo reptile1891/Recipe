@@ -120,10 +120,48 @@ function resetFilters(){q='';country='';region='';kind='';maxTime='';sortMode='d
 function homeCountry(i){resetFilters();country=countries[i];go('Рецепты')}
 function homeSearch(){let v=$('#homeq').value;resetFilters();q=v;go('Рецепты')}
 function quick(mode){resetFilters();if(mode==='fast'){maxTime='30';go('Рецепты')}else if(mode==='random'){openRecipe(recipes[Math.floor(Math.random()*recipes.length)].id)}else if(mode==='Мои продукты'){openPantryRecipes()}else go(mode)}
+
+let surpriseSeen=new Set(),surpriseLast=null;
+function surpriseMarkup(){
+ return `<section class="surprise-card" aria-labelledby="surprise-title">
+ <div class="surprise-heading"><div><span class="surprise-kicker">ИДЕЯ ДЛЯ СЕГОДНЯ</span><h2 id="surprise-title">Не знаю, что приготовить</h2><p>Доверьте выбор случаю — найдём блюдо на ваш вкус.</p></div><svg class="surprise-art" viewBox="0 0 100 90" fill="none" aria-hidden="true"><circle cx="50" cy="47" r="37" fill="#e8d8a8" opacity=".34"/><path d="M17 49h66c-3 19-16 29-33 29S20 68 17 49Z" fill="#e8d8a8" stroke="#fbebbd" stroke-width="2"/><path d="M23 49c9-7 45-7 54 0M36 31c-8-7 6-10 0-19m15 19c-8-7 6-10 0-19m15 19c-8-7 6-10 0-19M57 44l27-33M65 44l26-29" stroke="#fff4d9" stroke-width="2.6" stroke-linecap="round"/><path d="M35 78h30" stroke="#f8e6b5" stroke-width="3" stroke-linecap="round"/><path d="M12 19v10m-5-5h10M86 34v10m-5-5h10" stroke="#e8d8a8" stroke-width="2" stroke-linecap="round"/></svg></div>
+ <div class="surprise-controls"><label>Кухня<select id="surprise-country" onchange="resetSurprise()"><option value="">Любая — удиви меня</option>${options(countries,'')}</select></label><label>Время<select id="surprise-time" onchange="resetSurprise()"><option value="">Не тороплюсь</option><option value="30">До 30 минут</option><option value="60">До часа</option><option value="90">До 1,5 часа</option></select></label></div>
+ <label class="surprise-stock"><input type="checkbox" id="surprise-stock" onchange="resetSurprise()"><span>Учитывать мою кладовую<small>Только блюда, для которых всё есть, в том числе с заменами</small></span></label>
+ <button type="button" class="surprise-pick" id="surprise-pick" onclick="pickSurprise()">${uiIcon('shuffle')}<span>Удиви меня!</span></button>
+ <div id="surprise-result" class="surprise-result" aria-live="polite"></div></section>`;
+}
+function resetSurprise(){
+ surpriseSeen.clear();surpriseLast=null;
+ const result=$('#surprise-result'),button=$('#surprise-pick');
+ if(result)result.innerHTML='';
+ if(button){button.disabled=false;button.querySelector('span').textContent='Удиви меня!'}
+}
+function pickSurprise(){
+ const result=$('#surprise-result'),button=$('#surprise-pick');
+ if(!result||!button)return;
+ const c=$('#surprise-country').value,time=Number($('#surprise-time').value),stock=$('#surprise-stock').checked;
+ const choices=recipes.filter(r=>(!c||r.c===c)&&(!time||r.m<=time)&&!['Соусы','Заготовки','Соусы и заготовки'].includes(recipeType(r))&&(!stock||!coverage(r).missing.length));
+ if(!choices.length){
+  result.innerHTML='<div class="surprise-empty"><strong>Пока нет подходящего блюда</strong><p>'+ (stock?'Попробуйте отключить учёт кладовой или добавить продукты.':'Попробуйте другую кухню или увеличьте время.')+'</p></div>';
+  button.querySelector('span').textContent='Удиви меня!';return;
+ }
+ let pool=choices.filter(r=>!surpriseSeen.has(r.id));
+ if(!pool.length){surpriseSeen.clear();pool=choices.length>1?choices.filter(r=>r.id!==surpriseLast):choices}
+ const r=pool[Math.floor(Math.random()*pool.length)];surpriseSeen.add(r.id);surpriseLast=r.id;
+ const cv=coverage(r);
+ const region=r.r&&r.r!==r.c?' · '+esc(r.r):'';
+ result.innerHTML='<article class="surprise-dish"><div class="surprise-result-label"><span>СЕГОДНЯ ПРЕДЛАГАЮ</span>'+countryFlag(r.c,'surprise-flag')+'</div><h3>'+esc(recipeLabel(r))+'</h3><div class="surprise-meta"><span>'+esc(r.c)+region+'</span><span>'+uiIcon('clock')+' '+r.m+' мин · '+esc(r.t)+'</span></div>'+(stock?pantryCoverageMarkup(cv,coveragePercent(cv)):'')+'<button type="button" class="primary" onclick="openRecipe('+r.id+')">Открыть рецепт <span aria-hidden="true">→</span></button>'+(choices.length===1?'<small class="muted">Это единственный вариант по выбранным условиям.</small>':'')+'</article>';
+ button.querySelector('span').textContent=choices.length===1?'Других вариантов нет':'Предложить другое';
+ button.disabled=choices.length===1;
+ result.scrollIntoView({block:'nearest',behavior:'auto'});
+}
+
 function home(){
+ surpriseSeen.clear();surpriseLast=null;
  $('#view').innerHTML=`<section class="homehero"><p class="eyebrow">ВАША АЗИАТСКАЯ КУХНЯ</p><h2>Что приготовим сегодня?</h2><p class="home-subtitle">${recipes.length} рецептов · ${countries.length} кухонь Азии</p><form class="homesearch" onsubmit="event.preventDefault();homeSearch()"><label class="home-search-field">${uiIcon('search')}<input id="homeq" placeholder="Блюдо или продукт" aria-label="Поиск"></label><button type="submit">Найти</button></form></section>
  <div class="home-actions"><button class="home-action home-action-main" onclick="resetFilters();go('Рецепты')">${uiIcon('book')}<span><strong>Все рецепты</strong><small>Выбрать блюдо</small></span><i aria-hidden="true">›</i></button><button class="home-action" onclick="openPantryRecipes()">${uiIcon('pantry')}<span><strong>Из моей кладовой</strong><small>По продуктам дома</small></span><i aria-hidden="true">›</i></button></div>
- <div class="home-shortcuts"><button onclick="quick('fast')">${uiIcon('clock')}<span>До 30 минут</span></button><button onclick="quick('random')">${uiIcon('shuffle')}<span>Случайное блюдо</span></button><button onclick="quick('Избранное')">${uiIcon('heart')}<span>Избранное</span></button></div>
+ <div class="home-shortcuts"><button onclick="quick('fast')">${uiIcon('clock')}<span>До 30 минут</span></button><button onclick="quick('Избранное')">${uiIcon('heart')}<span>Избранное</span></button></div>
+ ${surpriseMarkup()}
  <h2 class="sectiontitle">Кухни Азии</h2><div class="countrygrid">${countries.map((c,i)=>`<button class="countrytile" onclick="homeCountry(${i})">${countryFlag(c,"homeflag")}<strong>${esc(c)}</strong><small>${recipes.filter(r=>r.c===c).length} блюд</small></button>`).join('')}</div>
  <h2 class="sectiontitle">Моя кухня</h2><div class="home-tools"><button onclick="go('Меню')">${uiIcon('menu')}<span>Моё меню</span><small aria-hidden="true">${menu.length}</small></button><button onclick="go('История')">${uiIcon('history')}<span>История приготовления</span></button><button onclick="quick('Покупки')">${uiIcon('bag')}<span>Список покупок</span><small>${shopping.filter(x=>!x.done).length}</small></button><button onclick="quick('Справочник')">${uiIcon('info')}<span>Справочник продуктов</span></button><button onclick="openEncyclopedia()">${uiIcon('school')}<span>Кулинарная школа</span></button><button onclick="resetFilters();kind='Соусы и заготовки';go('Рецепты')">${uiIcon('book')}<span>Соусы и заготовки</span></button></div>
  <div class="home-settings"><button onclick="go('Мои данные')">${uiIcon('transfer')}<span>Перенос между устройствами →</span></button></div>`;
