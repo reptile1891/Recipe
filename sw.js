@@ -1,5 +1,5 @@
-/* 0.32.1: complete local snapshot; change cache version and asset list on every release. */
-const CACHE='vkus-azii-0321',PREFIX='vkus-azii-';
+/* 0.32.2: complete local snapshot; change cache version and asset list on every release. */
+const CACHE='vkus-azii-0322',PREFIX='vkus-azii-';
 const ASSETS=[
   "./",
   "index.html",
@@ -17,7 +17,7 @@ const ASSETS=[
   "data/recipes/laos.js",
   "data/recipes/cambodia.js",
   "data/recipes/myanmar.js",
-  "data/recipes/south-korea.js",
+  "data/recipes/south-korea.js?v=0322",
   "data/recipes/north-korea.js",
   "data/recipes/china.js?v=018",
   "data/ingredients.js?v=025",
