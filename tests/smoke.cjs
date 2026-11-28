@@ -25,6 +25,7 @@ async function runSmoke(codes){
  "check($('#view').innerHTML.includes('450'),'startup renders home');",
  "check(chinesePantry.length===106&&new Set(chinesePantry.map(p=>ingredientKey(p.n))).size===106,'106 distinct specialist pantry entries');",
  "check(allIng.every(n=>ingredientKey(n)===n)&&new Set(allIng).size===allIng.length,'canonical ingredient keys are idempotent and unique');",
+ "check(['стручковая фасоль','зелёная стручковая фасоль','сладкий перец','красный сладкий перец'].every(n=>ingredientGroup(n)==='Овощи и зелень')&&['соль','поваренная соль','чёрный перец'].every(n=>ingredientGroup(n)==='Специи и приправы'),'vegetable names are not confused with seasonings');",
  "check(ingredientKey('лаочоу')===ingredientKey('темный соевый соус')&&ingredientKey('тёмный соевый соус')==='тёмный соевый соус'&&!!descriptions[ingredientKey('лаочоу')],'dark soy aliases and description');",
  "check(new Set(['светлый соевый соус','тёмный соевый соус','соевый соус','соевый соус для супа','кечап манис'].map(ingredientKey)).size===5,'soy sauce types remain distinct');",
  "check(new Set(['стеклянная лапша из маша','бататная крахмальная лапша','картофельная крахмальная лапша','рисовая лапша','широкая рисовая лапша готовая'].map(ingredientKey)).size===5,'no unsafe merging of noodle types');",
