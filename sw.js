@@ -1,5 +1,5 @@
-/* 0.32.4: complete local snapshot; change cache version and asset list on every release. */
-const CACHE='vkus-azii-0324',PREFIX='vkus-azii-';
+/* 0.32.5: complete local snapshot; change cache version and asset list on every release. */
+const CACHE='vkus-azii-0325',PREFIX='vkus-azii-';
 const ASSETS=[
   "./",
   "index.html",
@@ -22,7 +22,7 @@ const ASSETS=[
   "data/recipes/china.js?v=018",
   "data/ingredients.js?v=025",
   "data/encyclopedia.js?v=027",
-  "app.js?v=0321",
+  "app.js?v=0325",
   "pwa.js?v=029"
 ];
 const ROOT=self.registration.scope;
