@@ -308,3 +308,7 @@ main{max-width:1180px;padding-top:10px}nav{background:var(--surface);box-shadow:
 
 /* National dish names are primary; Russian explanation remains readable. */
 .dish-name-main{display:block;font:inherit;line-height:1.2;overflow-wrap:anywhere}.dish-name-ru,.dish-name-native{display:block;font-size:.72em;font-weight:400;line-height:1.35;opacity:.82;margin-top:.32em;white-space:normal;overflow-wrap:anywhere}.dish-name-native{font-size:.64em;opacity:.7}.tile h2 .dish-name-ru{font-size:.75em}.featured-content strong .dish-name-ru{font-size:.78em}.menurow .linklike{text-align:left}.pantry-idea-title .dish-name-ru{font-size:.78em}
+
+/* 0.39.0 — temporary national-color covers; no external assets required. */
+[data-cuisine-theme="japan"]{--cuisine-accent:#9f304a;--cuisine-soft:#f5e1e4;--cuisine-detail:#b9c9b5;--cuisine-cover:radial-gradient(circle at 68% 32%,#d05a62 0 17%,transparent 18%),linear-gradient(150deg,#f8ebdf 0 55%,#a7b7a4 56% 70%,#526e65 71%)}
+[data-cuisine-theme="taiwan"]{--cuisine-accent:#285a79;--cuisine-soft:#dcebed;--cuisine-detail:#d78065;--cuisine-cover:radial-gradient(circle at 72% 25%,#f4d0a4 0 13%,transparent 14%),linear-gradient(155deg,#e9e1d0 0 48%,#7ba79b 49% 65%,#315b6d 66%)}
