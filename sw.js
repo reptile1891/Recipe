@@ -1,12 +1,12 @@
-/* 0.34.0: complete local snapshot; change cache version and asset list on every release. */
-const CACHE='vkus-azii-03400',PREFIX='vkus-azii-';
+/* 0.34.1: complete local snapshot; change cache version and asset list on every release. */
+const CACHE='vkus-azii-03401',PREFIX='vkus-azii-';
 const ASSETS=[
   "./",
   "index.html",
   "manifest.webmanifest",
   "icons/192.png",
   "icons/512.png",
-  "style.css?v=03300",
+  "style.css?v=03401",
   "assets/cuisines/cambodia.webp",
   "assets/cuisines/china.webp",
   "assets/cuisines/indonesia.webp",
@@ -32,9 +32,9 @@ const ASSETS=[
   "data/recipes/south-korea.js?v=03300",
   "data/recipes/north-korea.js?v=03300",
   "data/recipes/china.js?v=03222",
-  "data/ingredients.js?v=03211",
+  "data/ingredients.js?v=03401",
   "data/encyclopedia.js?v=027",
-  "app.js?v=03400",
+  "app.js?v=03401",
   "pwa.js?v=029"
 ];
 const ROOT=self.registration.scope;

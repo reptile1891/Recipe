@@ -305,3 +305,6 @@ main{max-width:1180px;padding-top:10px}nav{background:var(--surface);box-shadow:
 @media(min-width:651px){.cuisine-heading .cuisine-heading-flag{width:126px;height:112px}.countrytile[data-cuisine-theme]{min-height:0}}
 @media(max-width:650px){.countrygrid{grid-auto-columns:minmax(104px,33%)}.countrytile .cuisine-tile-art{aspect-ratio:1}.countrytile[data-cuisine-theme]{min-height:0;padding:4px 4px 8px}.countrytile strong{font-size:12px}.cuisine-heading .cuisine-heading-flag{width:88px;height:88px}}
 @media(max-width:340px){.countrygrid{grid-auto-columns:minmax(91px,37%)}.cuisine-heading .cuisine-heading-flag{width:72px;height:72px}.cuisine-heading h2{font-size:23px}}
+
+/* National dish names are primary; Russian explanation remains readable. */
+.dish-name-main{display:block;font:inherit;line-height:1.2;overflow-wrap:anywhere}.dish-name-ru,.dish-name-native{display:block;font-size:.72em;font-weight:400;line-height:1.35;opacity:.82;margin-top:.32em;white-space:normal;overflow-wrap:anywhere}.dish-name-native{font-size:.64em;opacity:.7}.tile h2 .dish-name-ru{font-size:.75em}.featured-content strong .dish-name-ru{font-size:.78em}.menurow .linklike{text-align:left}.pantry-idea-title .dish-name-ru{font-size:.78em}
