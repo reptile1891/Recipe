@@ -3,7 +3,7 @@
 // A minimal DOM double verifies JS/data logic only, not browser layout/events.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const files=['data/recipes.js',...['thailand','vietnam','indonesia','malaysia','philippines','singapore','laos','cambodia','myanmar','south-korea','north-korea','china'].map(n=>'data/recipes/'+n+'.js'),'data/ingredients.js','data/encyclopedia.js','app.js'];
+const files=['data/recipes.js',...['thailand','vietnam','indonesia','malaysia','philippines','singapore','laos','cambodia','myanmar','south-korea','north-korea','china','japan','taiwan'].map(n=>'data/recipes/'+n+'.js'),'data/ingredients.js','data/encyclopedia.js','app.js'];
 function element(){return {innerHTML:'',textContent:'',value:'',dataset:{},style:{},children:[],classList:{contains:()=>false,toggle:()=>false,add(){},remove(){}},querySelector:()=>element(),querySelectorAll:()=>[],addEventListener(){},insertAdjacentHTML(){},insertAdjacentElement(){},prepend(){},append(){},after(){},before(){},replaceChildren(){},remove(){},setAttribute(){},getAttribute(){return null},closest(){return element()},showModal(){this.open=true},close(){this.open=false}}}
 async function runSmoke(codes){
  const elements=new Map(),storage=new Map([
@@ -18,11 +18,12 @@ async function runSmoke(codes){
  const notices=[];
  const checks = [
  "const check=(ok,label)=>{if(!ok)throw Error(label);passed.push(label)};let passed=[];",
- "check(recipes.length===650&&new Set(recipes.map(r=>r.id)).size===650,'650 unique recipe IDs');",
+ "check(recipes.length===750&&new Set(recipes.map(r=>r.id)).size===750,'750 unique recipe IDs');",
  "check(recipes.every(r=>r.n&&r.c&&r.r&&r.t&&Number.isFinite(r.m)&&r.m>0&&r.ing.length&&r.steps.length&&r.steps.every(s=>typeof s==='string'&&s.trim())&&r.ing.every(i=>i.n&&i.u&&Number.isFinite(i.q)&&i.q>0)),'core fields and positive amounts');",
- "check(recipes.filter(r=>r.c==='Китай').length===250&&countries.length===12,'250 Chinese recipes, 12 cuisines');",
+ "check(recipes.filter(r=>r.c==='Китай').length===250&&countries.length===14,'250 Chinese recipes, 14 cuisines');",
  "check(new Set(recipes.filter(r=>r.c==='Китай').map(r=>r.r)).size===30&&new Set(recipes.filter(r=>r.c==='Китай').flatMap(recipeRegions)).size===33,'30 primary and 33 filter region labels');",
- "check($('#view').innerHTML.includes('650'),'startup renders home');",
+ "check(recipes.filter(r=>r.c==='Япония').length===50&&recipes.filter(r=>r.c==='Тайвань').length===50,'50 Japanese and 50 Taiwanese recipes');",
+ "check($('#view').innerHTML.includes('750'),'startup renders home');",
  "check(chinesePantry.length===106&&new Set(chinesePantry.map(p=>ingredientKey(p.n))).size===106,'106 distinct specialist pantry entries');",
  "check(allIng.every(n=>ingredientKey(n)===n)&&new Set(allIng).size===allIng.length,'canonical ingredient keys are idempotent and unique');",
  "check(allIng.every(n=>typeof ingredientDescription(n)==='string'&&ingredientDescription(n).trim().length>=100),'every canonical catalog ingredient has a substantial description: '+allIng.filter(n=>ingredientDescription(n).trim().length<100).join(', '));",
@@ -34,9 +35,9 @@ async function runSmoke(codes){
  "check(menu[0].p===3&&menu[1].p===7&&menuPortions(recipes.find(r=>r.id===1211),5)===5,'all recipes accept integer portions');",
  "check(cookingSession.p===3&&cookingSession.prepared.length===1&&cookingSession.prepared[0]===0,'cooking session migration');",
  "check(matchesRecipe(recipes.find(r=>r.id===1001),'麻婆豆腐')&&matchesRecipe(recipes.find(r=>r.id===1049),'хакка')&&matchesRecipe(recipes.find(r=>r.id===1001),'мапо тофу'),'Chinese name and secondary region search');",
- "tab='Рецепты';country='Китай';region='Хакка';q='';kind='';list();check($('#results').innerHTML.includes('Найдено: 2 из 650'),'secondary region filter');",
- "country='Китай';region='Тяньцзинь';list();check($('#results').innerHTML.includes('Найдено: 3 из 650'),'new region filter');",
- "resetFilters();kind='Соусы и заготовки';list();check($('#results').innerHTML.includes('Найдено: '+recipes.filter(r=>['Соусы','Заготовки','Соусы и заготовки'].includes(recipeType(r))).length+' из 650'),'combined sauce filter');",
+ "tab='Рецепты';country='Китай';region='Хакка';q='';kind='';list();check($('#results').innerHTML.includes('Найдено: 2 из 750'),'secondary region filter');",
+ "country='Китай';region='Тяньцзинь';list();check($('#results').innerHTML.includes('Найдено: 3 из 750'),'new region filter');",
+ "resetFilters();kind='Соусы и заготовки';list();check($('#results').innerHTML.includes('Найдено: '+recipes.filter(r=>['Соусы','Заготовки','Соусы и заготовки'].includes(recipeType(r))).length+' из 750'),'combined sauce filter');",
  "check(recipeType({t:'Закуски'})==='Закуска'&&recipeType({t:'Соус'})==='Соусы','category aliases');",
  "resetFilters();tab='Главная';render();",
  "check(suggestedTimes('Варите 5–7 минут, затем 1 час.').map(t=>t.seconds).join(',')==='420,3600','timer suggestions');",
@@ -72,8 +73,8 @@ async function runSmoke(codes){
  "setPantryMatch('all');check(($('#results').innerHTML.match(/<article class=\"tile\"(?: |>)/g)||[]).length===24&&$('#results').innerHTML.includes('Показать ещё'),'pantry recipes limited to first page');pantryRecipeLimit+=24;list();check(($('#results').innerHTML.match(/<article class=\"tile\"(?: |>)/g)||[]).length===48,'more recipes extends current page');",
  "setPantryMatch('near');check(pantryRecipeLimit===24&&$('#results').innerHTML.includes('aria-pressed=\"true\" onclick=\"setPantryMatch(\\'near\\')\"'),'filter changes reset page and selected match state');",
  "pantryBack();check(pantryScreen==='stock'&&!$('#view').innerHTML.includes('id=\"results\"'),'back returns to stocks');openPantryRecipes();go('Мои продукты');check(pantryScreen==='stock','pantry nav always opens stocks');",
- "check(countries.every(c=>countryFlag(c,'homeflag').includes('<svg')&&flagArtwork[c])&&Object.keys(flagArtwork).length===12,'all twelve cuisines have local SVG flags');",
- "tab='Главная';render();check(($('#view').innerHTML.match(/class=\"homeflag\" role=\"img\"/g)||[]).length===12,'home renders twelve non-emoji flags');",
+ "check(countries.every(c=>countryFlag(c,'homeflag').includes('<svg')&&flagArtwork[c])&&Object.keys(flagArtwork).length===14,'all fourteen cuisines have local SVG flags');",
+ "tab='Главная';render();check(($('#view').innerHTML.match(/class=\"homeflag\" role=\"img\"/g)||[]).length===14,'home renders fourteen non-emoji flags');",
  "go('Мои продукты');pantry=[];openPantryGroup(0);check(pantryStockMarkup().includes('Добавить продукты')&&pantryStockMarkup().includes('data-pantry-add='),'empty stock category has available ingredients directly');",
  "const soyIndex=allIng.indexOf('светлый соевый соус');pantryClick({target:{closest:()=>({dataset:{pantryAdd:String(soyIndex)}})}});check(pantry.includes('светлый соевый соус')&&pantryStockMarkup().includes('data-pantry-remove=\"0\"')&&!pantryStockMarkup().includes('data-pantry-add=\"'+soyIndex+'\"'),'direct category add moves product into stock');",
  "pantryBack();pantryInput({target:{dataset:{pantrySearch:'stock'},value:'имбирь'}});check(pantryStockMarkup().includes('data-pantry-add=')&&pantryStockQuery==='имбирь','main search offers unowned ingredients directly');",
@@ -130,7 +131,7 @@ async function runSmoke(codes){
  "check(scaledStep('1,5 л воды и 10–20 г сахара',mapo,4)==='3 л воды и 20–40 г сахара','decimal and ranged amounts scale correctly');",
  "check(scaledStep('По 200 мл в каждую миску',recipes.find(r=>r.id===1164),8)==='По 200 мл в каждую миску'&&scaledStep('по 13 г, 18–22 г начинки',recipes.find(r=>r.id===1019),8)==='по 13 г, 18–22 г начинки','unit and per-bowl amounts remain unchanged');",
  "check(recipes.every(r=>r.steps.every(s=>scaledStep(s,r,r.baseP||2)===s)),'base portions preserve all original instructions');",
- "check(recipes.every(r=>[1,3,7,20].every(p=>menuPortions(r,p)===p&&r.steps.every(s=>typeof scaledStep(s,r,p)==='string'&&!scaledStep(s,r,p).includes('NaN')))),'all 650 recipes accept selected quantities');",
+ "check(recipes.every(r=>[1,3,7,20].every(p=>menuPortions(r,p)===p&&r.steps.every(s=>typeof scaledStep(s,r,p)==='string'&&!scaledStep(s,r,p).includes('NaN')))),'all 750 recipes accept selected quantities');",
  "shopping=[];pantry=[];menu=[{id:mapo.id,p:3}];const mi=mapo.ing.findIndex(i=>!basic.includes(ingredientKey(i.n)));const mx=mapo.ing[mi];check(setRecipePurchase(mapo,mi,3,true)&&Math.abs(recipePurchaseAmount(mapo,mi)-mx.q*3/mapo.baseP)<1e-8,'Chinese shopping uses chosen portions');",
  "check(menuPurchasePlan().every(x=>x.p===3)&&menuIngredients().every(x=>x.q>0),'Chinese menu supports odd portions');",
  "current=mapo;portions=3;step=0;prepared=new Set();saveCooking();check(cookingSession.p===3&&JSON.parse(localStorage.getItem('asia-cooking-session')).p===3,'Chinese cooking session preserves chosen portions');step=-1;clearCooking();",
