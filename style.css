@@ -312,3 +312,25 @@ main{max-width:1180px;padding-top:10px}nav{background:var(--surface);box-shadow:
 /* 0.39.0 — temporary national-color covers; no external assets required. */
 [data-cuisine-theme="japan"]{--cuisine-accent:#9f304a;--cuisine-soft:#f5e1e4;--cuisine-detail:#b9c9b5;--cuisine-cover:radial-gradient(circle at 68% 32%,#d05a62 0 17%,transparent 18%),linear-gradient(150deg,#f8ebdf 0 55%,#a7b7a4 56% 70%,#526e65 71%)}
 [data-cuisine-theme="taiwan"]{--cuisine-accent:#285a79;--cuisine-soft:#dcebed;--cuisine-detail:#d78065;--cuisine-cover:radial-gradient(circle at 72% 25%,#f4d0a4 0 13%,transparent 14%),linear-gradient(155deg,#e9e1d0 0 48%,#7ba79b 49% 65%,#315b6d 66%)}
+
+
+/* Pantry recipe cards */
+.tile-coverage .coverage-title,
+.tile-coverage .coverage-missing,
+.tile-coverage .coverage-replacements { font-size: .875rem; }
+.tile-coverage .coverage-replacements { color: var(--secondary); }
+.tile-coverage .coverage-extra { margin-top: .2rem; }
+.tile-coverage .coverage-shopping {
+  align-self: start;
+  min-height: 44px;
+  margin-top: .25rem;
+  padding: .4rem .65rem;
+  text-align: left;
+  font-size: .875rem;
+}
+.tile-coverage .coverage-shopping[aria-disabled="true"] {
+  cursor: default;
+  color: var(--secondary);
+}
+.coverage-feedback { font-size: .8125rem; color: var(--secondary); }
+.coverage-feedback:empty { margin-top: -4px; }

@@ -79,12 +79,52 @@ function activeRecipeFiltersMarkup(){
  return items.length?'<div class="active-recipe-filters" aria-label="Выбранные фильтры">'+items.map(([key,label])=>'<button type="button" class="active-filter-chip" aria-label="Убрать фильтр: '+esc(label)+'" onclick="clearRecipeFilter(\''+key+'\')"><span>'+esc(label)+'</span><b aria-hidden="true">×</b></button>').join('')+'</div>':'';
 }
 
-function pantryCoverageMarkup(c,pct){
- const missing=c.missing.map(i=>ingredientLabel(i.n)),alts=c.alternatives.map(i=>ingredientLabel(i.n)+' → '+ingredientLabel(i.alt));
- let status=!missing.length&&!alts.length?'Все продукты есть дома':!missing.length?'Можно приготовить с заменами':essentialMissing(c)===0?'Не хватает только приправ ('+missing.length+')':'Не хватает '+missing.length;
- return '<div class="tile-coverage"><small class="'+(missing.length?'warn':'good')+' coverage-title">'+esc(status)+'</small><small class="coverage-count">Есть '+c.exact+' из '+c.total+(alts.length?' · замен: '+alts.length:'')+'</small><div class="match" role="img" aria-label="Доступно с учётом замен: '+pct+'%"><span style="width:'+pct+'%"></span></div>'+(missing.length&&missing.length<=2?'<small class="coverage-missing">'+esc(missing.join(', '))+'</small>':missing.length>2?'<details class="coverage-extra"><summary>'+esc(missing.slice(0,2).join(', '))+' и ещё '+(missing.length-2)+'</summary><small>'+esc(missing.join(', '))+'</small></details>':'')+(alts.length?'<details class="coverage-extra"><summary>Возможные замены ('+alts.length+')</summary><small>'+esc(alts.join('; '))+'</small></details>':'')+'</div>';
+function pantryCoverageMarkup(r,c){
+ const missing=c.missing.map(i=>ingredientLabel(i.n));
+ const replacements=c.alternatives.map(({n,alt})=>ingredientLabel(n)+' → '+ingredientLabel(alt));
+ const status=missing.length===1?'Нужно докупить один продукт':missing.length?'Нужно докупить: '+missing.length:replacements.length?'Можно приготовить с заменами':'Всё есть дома';
+ const extra=(items,shown)=>items.length>shown
+  ? '<details class="coverage-extra"><summary>Ещё '+(items.length-shown)+'</summary><small>'+esc(items.slice(shown).join('; '))+'</small></details>'
+  : '';
+ const missingMarkup=missing.length
+  ? '<div class="coverage-missing">'+esc(missing.slice(0,2).join(', '))+extra(missing,2)+'</div>'
+  : '';
+ const replacementMarkup=replacements.length
+  ? '<div class="coverage-replacements">Замена из кладовой: '+esc(replacements[0])+extra(replacements,1)+'</div>'
+  : '';
+ const pending=missing.length&&pendingPantryPurchases(r).length;
+ const action=missing.length
+  ? '<button type="button" class="coverage-shopping" data-pantry-purchase="'+r.id+'" aria-disabled="'+!pending+'" onclick="addPantryPurchases('+r.id+')">'+(pending?'Недостающее в покупки':'Уже в покупках')+'</button><span class="coverage-feedback" role="status"></span>'
+  : '';
+ return '<div class="tile-coverage"><strong class="'+(missing.length?'warn':'good')+' coverage-title">'+status+'</strong>'+missingMarkup+replacementMarkup+action+'</div>';
 }
-list=function(){let a=recipes.filter(r=>(!q||matchesRecipe(r,q))&&(!country||r.c===country)&&(!region||recipeRegions(r).includes(region))&&(!kind||recipeType(r)===kind||kind==='Соусы и заготовки'&&['Соусы','Заготовки','Соусы и заготовки'].includes(recipeType(r)))&&(!maxTime||r.m<=Number(maxTime))&&(!productFilter||r.ing.some(i=>ingredientGroup(ingredientKey(i.n))===productFilter))&&(!heatFilter||heatLevel(r)===heatFilter)&&(!effortFilter||effortLevel(r)===effortFilter)&&(tab!=='Избранное'||fav.includes(r.id)));let pantryStats='',pantryCounts=null;if(tab==='Мои продукты'){const cached=new Map(a.map(r=>[r.id,coverage(r)]));pantryStats=pantrySummary(a);pantryCounts={all:a.length,exact:0,ready:0,near:0,smart:0};for(const c of cached.values())for(const k of ['exact','ready','near','smart'])if(pantryMatch(c,k))pantryCounts[k]++;a=a.filter(r=>pantryMatch(cached.get(r.id),matchMode));a.sort((x,y)=>compareCoverage(cached.get(x.id),cached.get(y.id))||x.m-y.m)}if(q&&tab!=='Мои продукты'&&sortMode==='default')a.sort((x,y)=>recipeSearchRank(y,q)-recipeSearchRank(x,q));if(sortMode==='fast')a.sort((x,y)=>x.m-y.m);if(sortMode==='name')a.sort((x,y)=>recipeNameParts(x).main.localeCompare(recipeNameParts(y).main,'ru'));let total=a.length;if(tab==='Мои продукты'){let signature=JSON.stringify([q,country,region,kind,maxTime,sortMode,matchMode,productFilter,heatFilter,effortFilter,pantry]);if(signature!==pantryRecipeSignature){pantryRecipeSignature=signature;pantryRecipeLimit=24}a=a.slice(0,pantryRecipeLimit)}$('#results').innerHTML=`<p class="muted">Найдено: ${total} из ${recipes.length} · домашние рецептуры</p>${activeRecipeFiltersMarkup()}${tab==='Мои продукты'?`<div class="pantry-matches" aria-label="${esc(pantryStats)}">${pantryMatchButtons(pantryCounts)}</div>${!pantry.length?'<p class="muted">Добавьте продукты, чтобы получить персональный подбор.</p>':''}`:''}${a.length?'':'<div class="panel">Нет подходящих блюд. Измените фильтры.</div>'}<div class="grid">${a.map(r=>{let c=tab==='Мои продукты'?coverage(r):null,pct=c?coveragePercent(c):0;return `<article class="tile" data-cuisine-theme="${cuisineTheme(r.c)}">${recipePhoto(r,'tile-photo')}<div class="tilebody"><div class="line tile-top"><span class="tile-country">${countryFlag(r.c,"country-flag")}<span>${esc(r.c)}</span></span><button aria-label="Избранное" onclick="toggleFav(${r.id})">${fav.includes(r.id)?'♥':'♡'}</button></div><h2>${recipeNameMarkup(r)}</h2><div class="meta">${esc(r.t)} · ${r.m} мин</div><small class="tag tile-region">${esc(r.r)}</small>${c?pantryCoverageMarkup(c,pct):''}<button onclick="openRecipe(${r.id})">Открыть рецепт</button></div></article>`}).join('')}</div>${tab==='Мои продукты'&&total>a.length?`<button class="pantry-more-recipes" onclick="pantryRecipeLimit+=24;list()">Показать ещё · ${a.length} из ${total}</button>`:''}`};
+
+function pendingPantryPurchases(r){
+ return r.ing.flatMap((item,index)=>available(item).type===0&&!recipePurchaseAmount(r,index)?[index]:[]);
+}
+
+function refreshPantryPurchaseButtons(r){
+ const buttons=document.querySelectorAll('[data-pantry-purchase="'+r.id+'"]');
+ if(!buttons.length)return;
+ const pending=pendingPantryPurchases(r).length>0;
+ for(const button of buttons){
+  button.textContent=pending?'Недостающее в покупки':'Уже в покупках';
+  button.setAttribute('aria-disabled',String(!pending));
+ }
+}
+
+function addPantryPurchases(id){
+ const r=recipes.find(recipe=>recipe.id===id);
+ if(!r)return;
+ const pending=pendingPantryPurchases(r);
+ if(!pending.length)return;
+ for(const index of pending)setRecipePurchase(r,index,r.baseP||2,true);
+ refreshPantryPurchaseButtons(r);
+ const button=document.querySelector('[data-pantry-purchase="'+id+'"]');
+ if(button?.nextElementSibling)button.nextElementSibling.textContent='Добавлено на '+(r.baseP||2)+' порц.';
+}
+
+list=function(){let a=recipes.filter(r=>(!q||matchesRecipe(r,q))&&(!country||r.c===country)&&(!region||recipeRegions(r).includes(region))&&(!kind||recipeType(r)===kind||kind==='Соусы и заготовки'&&['Соусы','Заготовки','Соусы и заготовки'].includes(recipeType(r)))&&(!maxTime||r.m<=Number(maxTime))&&(!productFilter||r.ing.some(i=>ingredientGroup(ingredientKey(i.n))===productFilter))&&(!heatFilter||heatLevel(r)===heatFilter)&&(!effortFilter||effortLevel(r)===effortFilter)&&(tab!=='Избранное'||fav.includes(r.id)));let pantryStats='',pantryCounts=null;if(tab==='Мои продукты'){const cached=new Map(a.map(r=>[r.id,coverage(r)]));pantryStats=pantrySummary(a);pantryCounts={all:a.length,exact:0,ready:0,near:0,smart:0};for(const c of cached.values())for(const k of ['exact','ready','near','smart'])if(pantryMatch(c,k))pantryCounts[k]++;a=a.filter(r=>pantryMatch(cached.get(r.id),matchMode));a.sort((x,y)=>compareCoverage(cached.get(x.id),cached.get(y.id))||x.m-y.m)}if(q&&tab!=='Мои продукты'&&sortMode==='default')a.sort((x,y)=>recipeSearchRank(y,q)-recipeSearchRank(x,q));if(sortMode==='fast')a.sort((x,y)=>x.m-y.m);if(sortMode==='name')a.sort((x,y)=>recipeNameParts(x).main.localeCompare(recipeNameParts(y).main,'ru'));let total=a.length;if(tab==='Мои продукты'){let signature=JSON.stringify([q,country,region,kind,maxTime,sortMode,matchMode,productFilter,heatFilter,effortFilter,pantry]);if(signature!==pantryRecipeSignature){pantryRecipeSignature=signature;pantryRecipeLimit=24}a=a.slice(0,pantryRecipeLimit)}$('#results').innerHTML=`<p class="muted">Найдено: ${total} из ${recipes.length} · домашние рецептуры</p>${activeRecipeFiltersMarkup()}${tab==='Мои продукты'?`<div class="pantry-matches" aria-label="${esc(pantryStats)}">${pantryMatchButtons(pantryCounts)}</div>${!pantry.length?'<p class="muted">Добавьте продукты, чтобы получить персональный подбор.</p>':''}`:''}${a.length?'':'<div class="panel">Нет подходящих блюд. Измените фильтры.</div>'}<div class="grid">${a.map(r=>{let c=tab==='Мои продукты'?coverage(r):null;return `<article class="tile" data-cuisine-theme="${cuisineTheme(r.c)}">${recipePhoto(r,'tile-photo')}<div class="tilebody"><div class="line tile-top"><span class="tile-country">${countryFlag(r.c,"country-flag")}<span>${esc(r.c)}</span></span><button aria-label="Избранное" onclick="toggleFav(${r.id})">${fav.includes(r.id)?'♥':'♡'}</button></div><h2>${recipeNameMarkup(r)}</h2><div class="meta">${esc(r.t)} · ${r.m} мин</div><small class="tag tile-region">${esc(r.r)}</small>${c?pantryCoverageMarkup(r,c):''}<button onclick="openRecipe(${r.id})">Открыть рецепт</button></div></article>`}).join('')}</div>${tab==='Мои продукты'&&total>a.length?`<button class="pantry-more-recipes" onclick="pantryRecipeLimit+=24;list()">Показать ещё · ${a.length} из ${total}</button>`:''}`};
 const oldRender=render;render=function(){oldRender();if(tab==='Рецепты'){let el=document.createElement('div');el.className='stats';el.innerHTML=`<div class="stat"><b>${recipes.length}</b>рецептов</div><div class="stat"><b>${countries.length}</b>кухонь</div><div class="stat"><b>${fav.length}</b>избранных</div>`;$('#view').prepend(el)}if(tab==='Мои продукты'){let el=document.createElement('p');el.className='muted';el.textContent='Отметьте наличие продуктов. Одинаковые позиции считаются один раз, вода не учитывается. Кладовая не проверяет вес, срок годности и аллергены; замены меняют вкус.';$('#view').prepend(el)}};
 const oldOpen=openRecipe;openRecipe=function(id){prepared=new Set(cookingSession?.id===id?cookingSession.prepared:[]);stopTimer();oldOpen(id)};
 // Quantities per piece, bowl or incremental adjustment are not batch totals.
@@ -233,7 +273,7 @@ function pickSurprise(){
  const r=pool[Math.floor(Math.random()*pool.length)];surpriseSeen.add(r.id);surpriseLast=r.id;
  const cv=coverage(r);
  const region=r.r&&r.r!==r.c?' · '+esc(r.r):'';
- result.innerHTML='<article class="surprise-dish" data-cuisine-theme="'+cuisineTheme(r.c)+'">'+recipePhoto(r,'surprise-photo')+'<div class="surprise-result-label"><span>СЕГОДНЯ ПРЕДЛАГАЮ</span>'+countryFlag(r.c,'surprise-flag')+'</div><h3>'+recipeNameMarkup(r)+'</h3><div class="surprise-meta"><span>'+esc(r.c)+region+'</span><span>'+uiIcon('clock')+' '+r.m+' мин · '+esc(r.t)+'</span></div>'+(stock?pantryCoverageMarkup(cv,coveragePercent(cv)):'')+'<button type="button" class="primary" onclick="openRecipe('+r.id+')">Открыть рецепт <span aria-hidden="true">→</span></button>'+(choices.length===1?'<small class="muted">Это единственный вариант по выбранным условиям.</small>':'')+'</article>';
+ result.innerHTML='<article class="surprise-dish" data-cuisine-theme="'+cuisineTheme(r.c)+'">'+recipePhoto(r,'surprise-photo')+'<div class="surprise-result-label"><span>СЕГОДНЯ ПРЕДЛАГАЮ</span>'+countryFlag(r.c,'surprise-flag')+'</div><h3>'+recipeNameMarkup(r)+'</h3><div class="surprise-meta"><span>'+esc(r.c)+region+'</span><span>'+uiIcon('clock')+' '+r.m+' мин · '+esc(r.t)+'</span></div>'+(stock?pantryCoverageMarkup(r,cv):'')+'<button type="button" class="primary" onclick="openRecipe('+r.id+')">Открыть рецепт <span aria-hidden="true">→</span></button>'+(choices.length===1?'<small class="muted">Это единственный вариант по выбранным условиям.</small>':'')+'</article>';
  button.querySelector('span').textContent=choices.length===1?'Других вариантов нет':'Предложить другое';
  button.disabled=choices.length===1;
  result.scrollIntoView({block:'nearest',behavior:'auto'});
@@ -481,7 +521,7 @@ function pantryIdeasMarkup(){
  if(pantryScreen!=='stock'||pantryStockGroup||pantryStockQuery.trim())return '';
  const list=recipes.filter(r=>!['Соусы','Заготовки','Соусы и заготовки'].includes(recipeType(r))).map(r=>({r,c:coverage(r)})).filter(({c})=>c.total>0&&c.exact+c.alt>0&&(c.missing.length<=2||pantryMatch(c,'smart'))&&coveragePercent(c)>=50).sort((a,b)=>compareCoverage(a.c,b.c)||b.c.exact-a.c.exact||a.r.m-b.r.m).slice(0,3);
  if(!list.length)return '<p class="pantry-ideas-empty muted">'+(pantry.length?'Добавьте ещё продукты, чтобы увидеть близкие к готовности блюда.':'Отметьте продукты дома — здесь появятся подходящие блюда.')+'</p>';
- return '<section class="pantry-ideas"><div class="featured-heading"><h2 class="sectiontitle">Из ваших запасов</h2><button type="button" onclick="openPantryRecipes()">Все блюда ›</button></div><div class="pantry-idea-list">'+list.map(({r,c})=>'<article class="pantry-idea" data-cuisine-theme="'+cuisineTheme(r.c)+'"><div class="pantry-idea-art" aria-hidden="true">'+(recipePhoto(r,'pantry-idea-photo')||countryFlag(r.c,'pantry-idea-flag'))+'</div><div class="pantry-idea-content"><button type="button" class="pantry-idea-title" onclick="openRecipe('+r.id+')">'+recipeNameMarkup(r,true)+'</button><small class="pantry-idea-meta">'+esc(r.c)+' · '+r.m+' мин</small>'+pantryCoverageMarkup(c,coveragePercent(c))+'</div><button type="button" class="pantry-idea-open" aria-label="Открыть рецепт: '+esc(recipeLabel(r))+'" onclick="openRecipe('+r.id+')">›</button></article>').join('')+'</div></section>';
+ return '<section class="pantry-ideas"><div class="featured-heading"><h2 class="sectiontitle">Из ваших запасов</h2><button type="button" onclick="openPantryRecipes()">Все блюда ›</button></div><div class="pantry-idea-list">'+list.map(({r,c})=>'<article class="pantry-idea" data-cuisine-theme="'+cuisineTheme(r.c)+'"><div class="pantry-idea-art" aria-hidden="true">'+(recipePhoto(r,'pantry-idea-photo')||countryFlag(r.c,'pantry-idea-flag'))+'</div><div class="pantry-idea-content"><button type="button" class="pantry-idea-title" onclick="openRecipe('+r.id+')">'+recipeNameMarkup(r,true)+'</button><small class="pantry-idea-meta">'+esc(r.c)+' · '+r.m+' мин</small>'+pantryCoverageMarkup(r,c)+'</div><button type="button" class="pantry-idea-open" aria-label="Открыть рецепт: '+esc(recipeLabel(r))+'" onclick="openRecipe('+r.id+')">›</button></article>').join('')+'</div></section>';
 }
 
 function pantryStockMarkup(){
@@ -577,7 +617,7 @@ function setRecipePurchase(r,j,p,on){
   const emptied=new Set();for(const x of shopping){if(x.done||ingredientKey(x.n)!==n||ingredientUnit(x.u)!==u||!x.recipeParts?.[key])continue;x.q=Math.max(0,x.q-x.recipeParts[key]);delete x.recipeParts[key];if(x.q<=1e-8)emptied.add(x)}
   shopping=shopping.filter(x=>!emptied.has(x));
  }
- save('shopping',shopping);return true;
+ save('shopping',shopping);refreshPantryPurchaseButtons(r);return true;
 }
 function setShoppingDone(j,done){const x=shopping[j];if(!x)return;x.done=!!done;if(done)delete x.recipeParts;save('shopping',shopping)}
 function recipePurchaseStatus(r,j){
