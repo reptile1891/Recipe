@@ -775,4 +775,19 @@ function personalBookPage(){
 }
 const render34=render;render=function(){if(tab==='Подборка'){collectionPage();return}if(tab==='Моя книга'){personalBookPage();return}render34()};
 
+
+ // 0.36.0 — exact ingredient-to-recipe navigation.
+ let guideRecipeKey='',guideRecipeLimit=24;
+ function recipesUsingIngredient(n){const k=ingredientKey(n);return recipes.filter(r=>r.ing.some(i=>ingredientKey(i.n)===k))}
+ function openIngredientRecipes(i){const n=allIng[i];if(typeof n!=='string')return;closeIngredientInfo();if($('#modal').open)$('#modal').close();guideRecipeKey=n;guideRecipeLimit=24;go('Блюда с продуктом')}
+ function ingredientRecipePage(){const rows=recipesUsingIngredient(guideRecipeKey);$('#view').innerHTML='<button onclick="go(\'Справочник\')">← Справочник</button><section class="page-heading"><h2>'+esc(ingredientLabel(guideRecipeKey))+'</h2><p>Блюда с этим продуктом · '+rows.length+'</p></section><div class="grid">'+rows.slice(0,guideRecipeLimit).map(r=>simpleRecipeCard(r)).join('')+'</div>'+(rows.length>guideRecipeLimit?'<button onclick="guideRecipeLimit+=24;render()">Показать ещё</button>':'')}
+ const guideCard36=ingredientGuideCard;
+ ingredientGuideCard=function(n,modal=false){const k=ingredientKey(n),i=allIng.indexOf(k),rows=recipesUsingIngredient(k),sample=rows.filter(r=>!modal||r.id!==current?.id).slice(0,3);let html=guideCard36(n,modal);
+ if(!modal)html=html.replace(/<button onclick="resetFilters\(\);q=.*?Найти блюда<\/button>/,'');
+ if(!rows.length)return html;
+ const links='<details class="recipe-extra"><summary>Блюда с продуктом ('+rows.length+')</summary>'+sample.map(r=>'<p><b>'+recipeNameMarkup(r,true)+'</b><small> · '+esc(r.c)+' · '+r.m+' мин</small></p>').join('')+'<button type="button" onclick="openIngredientRecipes('+i+')">Все блюда ('+rows.length+') →</button></details>';
+ return html.slice(0,-6)+links+'</div>';
+ };
+ const render36=render;render=function(){if(tab==='Блюда с продуктом'){ingredientRecipePage();return}render36()};
+
 normalizeMenu();nav();render();
