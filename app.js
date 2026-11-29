@@ -41,6 +41,8 @@ function flagStar(x,y,r,fill='#fff',points=5,inner=.382,angle=-90){
 function flagRect(x,y,w,h,fill){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>'}
 function flagCircle(x,y,r,fill){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>'}
 const flagArtwork={
+ 'Япония':flagRect(0,0,90,60,'#fff')+flagCircle(45,30,18,'#bc002d'),
+ 'Тайвань':flagRect(0,0,90,60,'#fe0000')+flagRect(0,0,45,30,'#000095')+flagStar(22.5,15,10.5,'#fff',12,.64)+flagCircle(22.5,15,6.4,'#000095')+flagCircle(22.5,15,5.4,'#fff'),
  'Китай':flagRect(0,0,90,60,'#de2910')+flagStar(15,15,9,'#ffde00')+[[30,6,12],[36,12,35],[36,21,65],[30,27,90]].map(([x,y,a])=>flagStar(x,y,3,'#ffde00',5,.382,a)).join(''),
  'Вьетнам':flagRect(0,0,90,60,'#da251d')+flagStar(45,30,18,'#ff0'),
  'Индонезия':flagRect(0,0,90,30,'#ce1126')+flagRect(0,30,90,30,'#fff'),
@@ -55,7 +57,7 @@ const flagArtwork={
  'Камбоджа':flagRect(0,0,90,60,'#032ea1')+flagRect(0,15,90,30,'#e00025')+'<g fill="#fff" stroke="#9b1828" stroke-width=".55"><path d="M23 41h44v-3h-4V29l-4-4-4 4v7h-5V23l-5-7-5 7v13h-5v-7l-4-4-4 4v9h-4z"/><path d="M30 30h2v7h-2zM44 25h2v11h-2zM58 30h2v7h-2z" fill="#9b1828"/><path d="M21 43h48v-2H21z"/></g>'
 };
 function countryFlag(c,cls){return '<span class="'+cls+'" role="img" aria-label="Флаг: '+esc(c)+'"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60" aria-hidden="true" focusable="false">'+(flagArtwork[c]||'')+'</svg></span>'}
-const cuisineThemes={"Китай":"china","Таиланд":"thailand","Южная Корея":"south-korea","Северная Корея":"north-korea","Вьетнам":"vietnam","Индонезия":"indonesia","Малайзия":"malaysia","Сингапур":"singapore","Филиппины":"philippines","Лаос":"laos","Камбоджа":"cambodia","Мьянма":"myanmar"};
+const cuisineThemes={"Япония":"japan","Тайвань":"taiwan","Китай":"china","Таиланд":"thailand","Южная Корея":"south-korea","Северная Корея":"north-korea","Вьетнам":"vietnam","Индонезия":"indonesia","Малайзия":"malaysia","Сингапур":"singapore","Филиппины":"philippines","Лаос":"laos","Камбоджа":"cambodia","Мьянма":"myanmar"};
 function cuisineTheme(c){return cuisineThemes[c]||''}
 function cuisineHeading(c){
  const count=recipes.filter(r=>r.c===c).length;
@@ -296,6 +298,7 @@ Object.assign(ingredientAliases,{"поваренная соль":"соль","в�
 Object.assign(ingredientAliases,{"соевый соус светлый":"светлый соевый соус","соевый соус тёмный":"тёмный соевый соус","соевый соус темный":"тёмный соевый соус","шэнчоу":"светлый соевый соус","лаочоу":"тёмный соевый соус","生抽":"светлый соевый соус","老抽":"тёмный соевый соус","light soy sauce":"светлый соевый соус","dark soy sauce":"тёмный соевый соус","кук-канджан":"соевый соус для супа","국간장":"соевый соус для супа"});
 Object.assign(ingredientAliases,{"соус хойсин":"хойсин","хой син":"хойсин","доу бань цзян":"паста доубаньцзян","doubanjiang":"паста доубаньцзян","доубаньцзян":"паста доубаньцзян","豆瓣酱":"паста доубаньцзян","郫县豆瓣":"острая паста писянь доубаньцзян","тяньмяньцзян":"сладкая мучная паста тяньмяньцзян","хуандоуцзян":"жёлтая соевая паста хуандоуцзян","доучи":"ферментированные чёрные соевые бобы","豆豉":"ферментированные чёрные соевые бобы","фучжу":"сушёная соевая спаржа","фучжу сушёная":"сушёная соевая спаржа","муэр":"чёрный древесный гриб","белый древесный гриб":"белый древесный гриб","чжэньцзянский уксус":"чёрный рисовый уксус","чинкянг":"чёрный рисовый уксус","чжимацзян":"кунжутная паста","звёздчатый анис":"бадьян","цаого":"чёрный кардамон цаого","усянфэнь":"смесь пяти специй","чэньпи":"сушёная мандариновая кожура","чжацай":"маринованные стебли горчицы чжацай","яцай":"ферментированная зелень яцай","плотный тофу":"тофу плотный","фунчоза из маша":"стеклянная лапша из маша","стрелки чеснока":"чесночные стрелки"});
 Object.assign(ingredientAliases,{"древесные грибы сушёные":"чёрный древесный гриб","сушёные древесные грибы":"чёрный древесный гриб","ферментированная горчица яцай":"ферментированная зелень яцай","яйцо":"яйца","семена кунжута":"кунжут","джусай":"чесночный лук","свежие шиитаке":"шиитаке","свежий имбирь":"имбирь","горькая тыква момордика":"горькая дыня","момордика":"горькая дыня","свежая мята":"мята","кокосовая вода без сахара":"кокосовая вода","баклажан":"баклажаны","зелёная стручковая фасоль":"стручковая фасоль"});
+Object.assign(ingredientAliases,{"удон":"лапша удон","абураагэ":"тофу жареные кармашки абураагэ","якисоба":"лапша якисоба","кулинарное саке":"саке кулинарное","вакаме":"сушёная вакаме","стружка бонито":"стружка тунца кацуобуси","тайваньское рисовое вино":"тайваньское несолёное рисовое вино","соус унаги":"японский соус унаги","шарики тапиоки":"жемчужины тапиоки"});
 const ingredientCanonicalIndex=new Map();
 for(const n of [...allIng,...Object.keys(descriptions),...Object.keys(ingredientLabels),...Object.values(ingredientAliases),...chinesePantry.map(p=>p.n)]){const k=normalizeText(n),v=String(n).trim().toLowerCase(),old=ingredientCanonicalIndex.get(k);if(!old||v.includes('ё')&&!old.includes('ё'))ingredientCanonicalIndex.set(k,v)}
 const ingredientAliasIndex=new Map(Object.entries(ingredientAliases).map(([a,k])=>[normalizeText(a),normalizeText(k)]));
