@@ -1,6 +1,7 @@
 from pathlib import Path
 import re
 import base64
+import json
 from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parent
@@ -22,8 +23,24 @@ def inline_cuisine_covers(css):
         return 'url("data:image/webp;base64,' + data + '")'
     return re.sub(r'url\("(assets/cuisines/[a-z-]+\.webp)"\)', cover, css)
 
+def inline_ingredient_photos(script):
+    photos = {}
+
+    def photo(match):
+        path = match[1]
+        name = path.rsplit("/", 1)[1]
+        if name not in photos:
+            encoded = base64.b64encode((root / path).read_bytes()).decode("ascii")
+            photos[name] = "data:image/webp;base64," + encoded
+        return f'ingredientPhotoAssets["{name}"]'
+
+    script = re.sub(r'"(assets/ingredients/[a-f0-9]{12}\.webp)"', photo, script)
+    if photos:
+        script = "const ingredientPhotoAssets = " + json.dumps(photos) + ";\n" + script
+    return script
+
 html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: '<style>\n' + inline_cuisine_covers(source(m[1])) + '\n</style>', html)
-html = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>\n' + source(m[1]) + '\n</script>', html)
+html = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>\n' + inline_ingredient_photos(source(m[1])) + '\n</script>', html)
 # A single-file build does not use a web manifest or a service worker.
 html = re.sub(r'<link rel="(?:manifest|icon|apple-touch-icon)" href="[^"]+">', '', html)
 (root / "vkus_azii.html").write_text(html, encoding="utf-8")
