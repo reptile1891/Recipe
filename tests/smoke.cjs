@@ -3,7 +3,7 @@
 // A minimal DOM double verifies JS/data logic only, not browser layout/events.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const files=['data/recipes.js',...['thailand','vietnam','indonesia','malaysia','philippines','singapore','laos','cambodia','myanmar','south-korea','north-korea','china','japan','taiwan'].map(n=>'data/recipes/'+n+'.js'),'data/ingredients.js','data/encyclopedia.js','data/cuisines.js','app.js'];
+const files=['data/recipes.js',...['thailand','vietnam','indonesia','malaysia','philippines','singapore','laos','cambodia','myanmar','south-korea','north-korea','china','japan','taiwan'].map(n=>'data/recipes/'+n+'.js'),'data/ingredients.js','data/encyclopedia.js','data/cuisines.js','data/dish-photos.js','app.js'];
 function element(){return {innerHTML:'',textContent:'',value:'',dataset:{},style:{},children:[],classList:{contains:()=>false,toggle:()=>false,add(){},remove(){}},querySelector:()=>element(),querySelectorAll:()=>[],addEventListener(){},insertAdjacentHTML(){},insertAdjacentElement(){},prepend(){},append(){},after(){},before(){},replaceChildren(){},remove(){},setAttribute(){},getAttribute(){return null},closest(){return element()},showModal(){this.open=true},close(){this.open=false}}}
 async function runSmoke(codes){
  const elements=new Map(),storage=new Map([
@@ -22,6 +22,8 @@ async function runSmoke(codes){
  "check(recipeHeatMarkup(heatSample(8)).includes('Очень остро · 3 из 3')&&(recipeHeatMarkup(heatSample(8)).match(/🌶/g)||[]).length===3,'heat shows one accessible pepper graphic per level');",
  "check(Object.keys(cuisineArticles).length===countries.length&&countries.every(c=>{const a=cuisineArticles[c];return a?.history&&a.everyday&&a.regions.length&&a.sources.every(([,url])=>url.startsWith('https://'))}),'there is a sourced guide for each catalogue cuisine');",
  "check(cuisineArticles.Китай.regions.length===8&&cuisineArticles.Китай.more.length>0&&Object.entries(cuisineArticles).every(([c,a])=>[...a.regions,...(a.more||[])].every(([,,region])=>!region||recipes.some(r=>r.c===c&&recipeRegions(r).includes(region)))),'all featured cooking regions with links exist in the recipe catalogue');",
+ "check(Object.keys(recipePhotos).length===16&&Object.entries(recipePhotos).every(([id,p])=>recipes.some(r=>r.id===Number(id))&&p.author&&p.source.startsWith('https://commons.wikimedia.org/')&&p.licenseUrl.startsWith('https://creativecommons.org/')&&p.width>0&&p.height>0),'dish photo metadata matches real recipes and includes attribution');",
+ "check(recipeHeroPhoto(recipes.find(r=>r.id===1)).includes('Prostoliza bts')&&recipeHeroPhoto(recipes.find(r=>r.id===2459))==='','photo credits appear on illustrated recipes only');",
  "check(recipes.length===1081&&new Set(recipes.map(r=>r.id)).size===1081,'1081 unique recipe IDs');",
  "check(recipes.every(r=>r.n&&r.c&&r.r&&r.t&&Number.isFinite(r.m)&&r.m>0&&r.ing.length&&r.steps.length&&r.steps.every(s=>typeof s==='string'&&s.trim())&&r.ing.every(i=>i.n&&i.u&&Number.isFinite(i.q)&&i.q>0)),'core fields and positive amounts');",
  "check(recipes.filter(r=>r.c==='Китай').length===250&&countries.length===14,'250 Chinese recipes, 14 cuisines');",

@@ -1013,3 +1013,7 @@ header::before {
 .guide-region-grid .linklike { display: inline-flex; align-items: center; padding-inline: 0; text-align: start; }
 .cuisine-article-sources ul { margin-top: 6px; padding-inline-start: 1.4rem; }
 .cuisine-heading .cuisine-heading-guide { margin-top: 10px; text-align: start; }
+
+.recipe-photo-credit { margin: 0 0 12px; }
+.recipe-photo-credit .recipe-hero-photo { margin-bottom: 5px; }
+.recipe-photo-credit figcaption { color: var(--secondary); font-size: .75rem; overflow-wrap: anywhere; }

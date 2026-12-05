@@ -32,6 +32,8 @@ if(require.main===module){
  const worker=read('sw.js');
  const photos=[...new Set(read('data/ingredients.js').match(/assets\/ingredients\/[a-f0-9]{12}\.webp/g)||[])];
  if(!photos.length||!photos.every(photo=>worker.includes(JSON.stringify(photo))&&fs.statSync(path.join(root,photo)).size>0))throw Error('Missing local or offline ingredient photo');
- testPwa(read('index.html'),read('manifest.webmanifest'),worker,read('pwa.js')).then(x=>{for(const n of [192,512]){const b=fs.readFileSync(path.join(root,'icons',n+'.png'));if(b.readUInt32BE(16)!==n||b.readUInt32BE(20)!==n||b.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('PNG '+n)}console.log(x.concat('PNG dimensions','all referenced ingredient photos are present and precached'))}).catch(e=>{console.error(e);process.exitCode=1});
+ const dishPhotos=[...new Set(read('data/dish-photos.js').match(/assets\/dishes\/[a-f0-9]{12}\.webp/g)||[])];
+ if(!dishPhotos.length||!dishPhotos.every(photo=>worker.includes(JSON.stringify(photo))&&fs.statSync(path.join(root,photo)).size>0))throw Error('Missing local or offline dish photo');
+ testPwa(read('index.html'),read('manifest.webmanifest'),worker,read('pwa.js')).then(x=>{for(const n of [192,512]){const b=fs.readFileSync(path.join(root,'icons',n+'.png'));if(b.readUInt32BE(16)!==n||b.readUInt32BE(20)!==n||b.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('PNG '+n)}console.log(x.concat('PNG dimensions','all referenced ingredient and dish photos are present and precached'))}).catch(e=>{console.error(e);process.exitCode=1});
 }
 module.exports={testPwa};
