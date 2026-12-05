@@ -161,6 +161,15 @@ const recipePhotos = {
     "width": 500,
     "height": 333
   },
+  "20": {
+    "src": "assets/dishes/42efeaf321ea.webp",
+    "author": "Joy D. Ganaden",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tinolang_Manok_IMG_4152.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 333
+  },
   "21": {
     "src": "assets/dishes/7a2b86af90b9.webp",
     "author": "Alpha from Melbourne, Australia",
@@ -485,6 +494,15 @@ const recipePhotos = {
     "width": 500,
     "height": 375
   },
+  "114": {
+    "src": "assets/dishes/f195d29a4e83.webp",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokwa%27t_Baboy_Meal,_Jun_2026.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 376
+  },
   "116": {
     "src": "assets/dishes/5c245b2c3e34.webp",
     "author": "Vee Satayamas",
@@ -557,6 +575,24 @@ const recipePhotos = {
     "width": 500,
     "height": 375
   },
+  "128": {
+    "src": "assets/dishes/cbcae5e39c19.webp",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pepes_ikan_emas_(pais_lauk_mas)_Sunda.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 368
+  },
+  "129": {
+    "src": "assets/dishes/59dcb3b4fc99.webp",
+    "author": "Pungkas nurrohman",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coto_makassar.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
   "130": {
     "src": "assets/dishes/933033f95093.webp",
     "author": "christian razukas from Honolulu, Hawaii",
@@ -573,6 +609,15 @@ const recipePhotos = {
     "source": "https://commons.wikimedia.org/wiki/File:Bakwan_Sayur.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 424,
+    "height": 420
+  },
+  "134": {
+    "src": "assets/dishes/43f1322756d4.webp",
+    "author": "Giddy98",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nyonya_Laksa.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 420,
     "height": 420
   },
   "135": {
@@ -628,6 +673,15 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 315,
     "height": 420
+  },
+  "143": {
+    "src": "assets/dishes/6abc1e502917.webp",
+    "author": "dbgg1979",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pansit_canton.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 375
   },
   "145": {
     "src": "assets/dishes/f9f27472f5bc.webp",
@@ -700,6 +754,15 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 315,
     "height": 420
+  },
+  "159": {
+    "src": "assets/dishes/f28d36f45a3d.webp",
+    "author": "Goomba King",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Somlar_Kor_Ko.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "width": 500,
+    "height": 375
   },
   "162": {
     "src": "assets/dishes/e17c9f6aa273.webp",
@@ -818,6 +881,15 @@ const recipePhotos = {
     "width": 500,
     "height": 333
   },
+  "181": {
+    "src": "assets/dishes/3540235f94f6.webp",
+    "author": "by gliuoo",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean_rice_punch-Sikhye-01A.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 377
+  },
   "187": {
     "src": "assets/dishes/e9a53145e1bf.webp",
     "author": "by karendotcom127",
@@ -889,6 +961,15 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "width": 500,
     "height": 402
+  },
+  "201": {
+    "src": "assets/dishes/4b43ed093886.webp",
+    "author": "Denise Soong",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ais_Kacang.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 375
   },
   "205": {
     "src": "assets/dishes/e4b8b1e8cea9.webp",
@@ -1006,6 +1087,15 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
     "width": 500,
     "height": 335
+  },
+  "1009": {
+    "src": "assets/dishes/8105eba3b4e1.webp",
+    "author": "Sjschen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BeiQieJi-WhiteCutChicken.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 375
   },
   "1010": {
     "src": "assets/dishes/8eb1b0b1dd71.webp",
@@ -1178,6 +1268,15 @@ const recipePhotos = {
     "width": 500,
     "height": 333
   },
+  "1050": {
+    "src": "assets/dishes/63a66be9f4e5.webp",
+    "author": "Ruocaled",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%B2%89%E8%92%B8%E8%82%89.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 333
+  },
   "1051": {
     "src": "assets/dishes/22e22e4c7529.webp",
     "author": "Ewan-M of Flickr",
@@ -1214,6 +1313,15 @@ const recipePhotos = {
     "width": 500,
     "height": 375
   },
+  "1060": {
+    "src": "assets/dishes/55b119376cd4.webp",
+    "author": "avlxyz",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E6%B2%B9%E6%8A%84%E6%89%8B_Chilli_Oil_Dumplings_-_Ants_Bistro.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 375
+  },
   "1063": {
     "src": "assets/dishes/a25a7344220c.webp",
     "author": "ZhengZhou",
@@ -1222,6 +1330,15 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 500,
     "height": 375
+  },
+  "1064": {
+    "src": "assets/dishes/e3a9786a5e6c.webp",
+    "author": "유신예",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chengdu_Zhong_Dumpling(Zhong_Jiaozi).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 420,
+    "height": 420
   },
   "1068": {
     "src": "assets/dishes/2dc429d4f7f7.webp",
@@ -1238,6 +1355,33 @@ const recipePhotos = {
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Gon_caau_ngau_ho_(20150222171214).JPG",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "1071": {
+    "src": "assets/dishes/9c6e50268537.webp",
+    "author": "Дмитрий Журавлев (dejur)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%85%B1%E8%82%89%E4%B8%9D.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 335
+  },
+  "1072": {
+    "src": "assets/dishes/362606dff918.webp",
+    "author": "Archon6812",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Billyzhajiang1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 280,
+    "height": 420
+  },
+  "1073": {
+    "src": "assets/dishes/89fd6c2422b5.webp",
+    "author": "Worldtravelwiki",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82_003.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "width": 500,
     "height": 375
   },
@@ -1258,6 +1402,213 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 500,
     "height": 373
+  },
+  "1079": {
+    "src": "assets/dishes/e6df44e09a96.webp",
+    "author": "NeoBatfreak",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sister_Song%27s_Fish_Soup_(%E5%AE%8B%E5%AB%82%E9%AD%9A%E7%BE%B9).png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 285
+  },
+  "1085": {
+    "src": "assets/dishes/c6211f5d0a36.webp",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pearl_Meatballs_with_Sticky_Rice.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "1088": {
+    "src": "assets/dishes/aef1915cefaa.webp",
+    "author": "Hillocks",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%83%A1%E8%BE%A3%E6%B1%A4.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "1092": {
+    "src": "assets/dishes/cd959583a532.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oat_noodle_rolls_served_in_Beijing_(20170406174236).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 349
+  },
+  "1094": {
+    "src": "assets/dishes/e617f2bfb509.webp",
+    "author": "윤성은01",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%AD%9C%E7%84%B6%E7%BE%8A%E8%82%89.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 420,
+    "height": 420
+  },
+  "1095": {
+    "src": "assets/dishes/e34b03ef055c.webp",
+    "author": "François Nguyen",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tarim_mutton_pilaf.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 420,
+    "height": 420
+  },
+  "1098": {
+    "src": "assets/dishes/92aa1bf20e58.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thick_rice_noodles_cooked_in_small_pot_in_Kunming_(20210323074612).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 333
+  },
+  "1103": {
+    "src": "assets/dishes/5d67b8447fea.webp",
+    "author": "bryan... from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_%E8%B1%89%E6%B1%81%E8%92%B8%E6%8E%92%E9%AA%A8,_%E6%96%B0%E8%91%A1%E8%8B%91,_Shin_Pu_Yuan,_%E5%8F%B0%E5%8C%97_(21531923392).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 375
+  },
+  "1104": {
+    "src": "assets/dishes/5cfbc0e7e82f.webp",
+    "author": "Alpha from Melbourne, Australia",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%99%BE%E8%82%A0%E7%B2%89_Prawn_Steamed_Rice-Rolls_-_Yum_Cha_Cafe_AUD12_(3155759730).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 375
+  },
+  "1107": {
+    "src": "assets/dishes/bb878283d720.webp",
+    "author": "François Nguyen",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Glutinous_rice_Babaofan_with_dates.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 420,
+    "height": 420
+  },
+  "1110": {
+    "src": "assets/dishes/df711a4cb1b6.webp",
+    "author": "NNU-10-HanRongrong",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tomato_and_egg_soup.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "width": 500,
+    "height": 375
+  },
+  "1113": {
+    "src": "assets/dishes/2e8d80a8c484.webp",
+    "author": "Zheng Zhou",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fermented_mandarin_fish.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "1115": {
+    "src": "assets/dishes/31a01d1d67a7.webp",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yeziji_Hainanese_coconut_chicken_soup.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "1118": {
+    "src": "assets/dishes/00c9101298e6.webp",
+    "author": "Suginami",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%B3%96%E9%86%8B%E9%B2%A4%E9%B1%BC2024%EF%BC%88%E5%BE%B7%E5%B7%9E%EF%BC%89.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 376
+  },
+  "1120": {
+    "src": "assets/dishes/a94a3ed9a303.webp",
+    "author": "Suginami",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E4%B8%9C%E9%B2%85%E9%B1%BC%E9%A5%BA%E5%AD%90.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 376
+  },
+  "1129": {
+    "src": "assets/dishes/78cba3585511.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Laoyoufen_in_Beijing_(20170327182604).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 349
+  },
+  "1141": {
+    "src": "assets/dishes/35d04cf7e35e.webp",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Char_siu_bao.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 420,
+    "height": 420
+  },
+  "1142": {
+    "src": "assets/dishes/28bd69ed20a2.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Turnip_cake_at_Chua_Lam%27s_Dim_Sum_(20201120174336).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 344
+  },
+  "1147": {
+    "src": "assets/dishes/1110409e1ec4.webp",
+    "author": "LN9267",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yangzhou_fried_rice_and_drinks_25-09-2019.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 371
+  },
+  "1157": {
+    "src": "assets/dishes/9c28ea3d2500.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pea_flour_cakes_(20210215172834).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 333
+  },
+  "1158": {
+    "src": "assets/dishes/e785015ecf89.webp",
+    "author": "ZhengZhou",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lyu_Da_Gun.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "1160": {
+    "src": "assets/dishes/b173d5de492d.webp",
+    "author": "John",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pai_huang_gua.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 300
+  },
+  "1161": {
+    "src": "assets/dishes/cc71767ec7a9.webp",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ranmian_at_Beijing_Yibin_Hostel_(20210401111937).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 333
   },
   "1301": {
     "src": "assets/dishes/0a8bc22f41b4.webp",
@@ -1349,6 +1700,15 @@ const recipePhotos = {
     "width": 500,
     "height": 281
   },
+  "1320": {
+    "src": "assets/dishes/11a6865d97b7.webp",
+    "author": "m4sh.3d",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_Betutu.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 332
+  },
   "1321": {
     "src": "assets/dishes/71cd4ea7925b.webp",
     "author": "Sakurai Midori",
@@ -1366,6 +1726,15 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "width": 500,
     "height": 354
+  },
+  "1323": {
+    "src": "assets/dishes/50844e2581ab.webp",
+    "author": "Sakurai Midori",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Opor_Ayam_Telur_Pindang.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "width": 500,
+    "height": 375
   },
   "1326": {
     "src": "assets/dishes/875f21593417.webp",
@@ -1429,6 +1798,15 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "width": 500,
     "height": 375
+  },
+  "1343": {
+    "src": "assets/dishes/49250c15d0d4.webp",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pork_Binagoongan,_Mar_2024.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 376
   },
   "1346": {
     "src": "assets/dishes/1e18f2257dd0.webp",
@@ -1601,6 +1979,15 @@ const recipePhotos = {
     "width": 500,
     "height": 375
   },
+  "1390": {
+    "src": "assets/dishes/17b3e6bd9b4b.webp",
+    "author": "changupn",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gimbap_(pixabay).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 364
+  },
   "1392": {
     "src": "assets/dishes/9a4d9e8a8016.webp",
     "author": "Jens Ohlig",
@@ -1637,6 +2024,15 @@ const recipePhotos = {
     "width": 500,
     "height": 281
   },
+  "2004": {
+    "src": "assets/dishes/5a5b03625e52.webp",
+    "author": "Choi2451",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Padak.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 292
+  },
   "2006": {
     "src": "assets/dishes/ac2ae0558840.webp",
     "author": "Choi2451",
@@ -1651,6 +2047,132 @@ const recipePhotos = {
     "author": "stuart_spivack (a flickr user)",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Dakbokemtang-01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2009": {
+    "src": "assets/dishes/fc2cdc37beba.webp",
+    "author": "Tmannya",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%8B%AD%EC%B9%BC%EA%B5%AD%EC%88%98.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2010": {
+    "src": "assets/dishes/1815748d96f3.webp",
+    "author": "부스트 Bost",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dak-kkochi.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 420,
+    "height": 420
+  },
+  "2011": {
+    "src": "assets/dishes/7fef157e3442.webp",
+    "author": "Choi Kwang-mo",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020-07-06_%EB%8B%AD%EB%B0%B1%EC%88%99_korean_chicken_soup_IMG_2580.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2014": {
+    "src": "assets/dishes/36792f683ca9.webp",
+    "author": "Dr 방원장",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dakgaejang.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 500,
+    "height": 333
+  },
+  "2016": {
+    "src": "assets/dishes/ea36f4a1d258.webp",
+    "author": "대경라이프",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chogyetang_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 333
+  },
+  "2028": {
+    "src": "assets/dishes/60f514ed8bbc.webp",
+    "author": "Eunyoung Lee",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eomuk-bokkeum.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 312
+  },
+  "2034": {
+    "src": "assets/dishes/290047a7affb.webp",
+    "author": "Chloe Lim",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gyeran-jang-jorim.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 333
+  },
+  "2038": {
+    "src": "assets/dishes/a75de4f38d2b.webp",
+    "author": "한국교육방송공사",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tteokguk_(rice_cake_soup)_02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 500,
+    "height": 281
+  },
+  "2040": {
+    "src": "assets/dishes/163de56b91ea.webp",
+    "author": "Chloe Lim",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Janchi-guksu.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 315,
+    "height": 420
+  },
+  "2042": {
+    "src": "assets/dishes/5b14b580b485.webp",
+    "author": "대경라이프",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeyuk-bokkeum_4.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 333
+  },
+  "2043": {
+    "src": "assets/dishes/b287135f201a.webp",
+    "author": "by ayustety (a flickr user)",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Bossam-02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2045": {
+    "src": "assets/dishes/0617b1a8152d.webp",
+    "author": "Chloe Lim",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dubu-kimchi_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 333
+  },
+  "2046": {
+    "src": "assets/dishes/21da16f693d8.webp",
+    "author": "대경라이프",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mugeun-ji-jjim_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 333
+  },
+  "2050": {
+    "src": "assets/dishes/d3ac64fffcb4.webp",
+    "author": "abex",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean.tea-Sujeonggwa-01.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
     "width": 500,
     "height": 375
@@ -1672,6 +2194,24 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "width": 500,
     "height": 331
+  },
+  "2057": {
+    "src": "assets/dishes/53223a4f61e4.webp",
+    "author": "Ceeseven",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thai-style_Fried_Rice_in_Pineapple.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2059": {
+    "src": "assets/dishes/0993a80c479b.webp",
+    "author": "Phoebus 28",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mu_ping.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
   },
   "2060": {
     "src": "assets/dishes/211746132ce6.webp",
@@ -1700,6 +2240,33 @@ const recipePhotos = {
     "width": 500,
     "height": 375
   },
+  "2071": {
+    "src": "assets/dishes/3dbade4c432f.webp",
+    "author": "Kresnanta",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_Goreng_Sambal_Matah.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 333
+  },
+  "2072": {
+    "src": "assets/dishes/669885123487.webp",
+    "author": "Aqilla Rahmi",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tongseng_Sapi_Rumahan.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 236,
+    "height": 420
+  },
+  "2074": {
+    "src": "assets/dishes/5687868c1279.webp",
+    "author": "Hariadhi",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pecel_Hariadhi.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 332
+  },
   "2075": {
     "src": "assets/dishes/de66cf644268.webp",
     "author": "Gunawan Kartapranata",
@@ -1727,6 +2294,15 @@ const recipePhotos = {
     "width": 500,
     "height": 375
   },
+  "2080": {
+    "src": "assets/dishes/e49cf2d5855d.webp",
+    "author": "Nurhafizah Abdullah",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kolak_Pisang.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 333
+  },
   "2085": {
     "src": "assets/dishes/6daa00854cff.webp",
     "author": "Andy Li",
@@ -1744,6 +2320,24 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 500,
     "height": 281
+  },
+  "2092": {
+    "src": "assets/dishes/a583854b48b0.webp",
+    "author": "Ralff Nestor Nacor",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Afritada,_Mar_2024.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 378,
+    "height": 420
+  },
+  "2093": {
+    "src": "assets/dishes/47889d075a81.webp",
+    "author": "Ramon FVelasquez",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bulacan,Batangasjf8355_22.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 375
   },
   "2097": {
     "src": "assets/dishes/c73396c600c5.webp",
@@ -1835,6 +2429,15 @@ const recipePhotos = {
     "width": 500,
     "height": 332
   },
+  "2109": {
+    "src": "assets/dishes/b007069271aa.webp",
+    "author": "極地狐",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_(39394233682).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 375
+  },
   "2110": {
     "src": "assets/dishes/3d632cad0557.webp",
     "author": "Ocdp",
@@ -1871,12 +2474,48 @@ const recipePhotos = {
     "width": 486,
     "height": 420
   },
+  "2114": {
+    "src": "assets/dishes/97dc5515e6b3.webp",
+    "author": "pelican from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beef_and_potato_stew_in_Japanese-style_(6225795153).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 333
+  },
+  "2115": {
+    "src": "assets/dishes/64d47a94add3.webp",
+    "author": "yy from Tokyo, Japan",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SABAMISO_(149751533).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 375
+  },
   "2116": {
     "src": "assets/dishes/5cb8a1a2cdf6.webp",
     "author": "Ocdp",
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Yaki-Onigiri_002.jpg",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2117": {
+    "src": "assets/dishes/c5f193d16b71.webp",
+    "author": "Dllu",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hiyayakko_with_bonito_flakes_and_welsh_onion_2.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 360
+  },
+  "2119": {
+    "src": "assets/dishes/10bf7b2b2620.webp",
+    "author": "Toukou Sousui 淙穂鶫箜",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chawanmushi_001.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "width": 500,
     "height": 375
   },
@@ -2015,6 +2654,15 @@ const recipePhotos = {
     "width": 500,
     "height": 333
   },
+  "2141": {
+    "src": "assets/dishes/2ff6eb06d62a.webp",
+    "author": "matsukawa1971",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sake_chazuke_by_matsukawa1971.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 375
+  },
   "2142": {
     "src": "assets/dishes/6cd917312f0c.webp",
     "author": "Janine from Mililani, Hawaii, United States",
@@ -2050,6 +2698,24 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "width": 500,
     "height": 376
+  },
+  "2147": {
+    "src": "assets/dishes/c9c49d6fb61c.webp",
+    "author": "pelican from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Udon_noodle_in_curry_soup_(4316164692).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 331
+  },
+  "2149": {
+    "src": "assets/dishes/8cf472fe00d5.webp",
+    "author": "Syced",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%81%A4%E3%81%8F%E3%81%AD%E3%80%81%E3%83%8D%E3%82%AE%E3%82%BD%E3%83%BC%E3%82%B9.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
   },
   "2151": {
     "src": "assets/dishes/e6c664239e94.webp",
@@ -2096,6 +2762,24 @@ const recipePhotos = {
     "width": 420,
     "height": 420
   },
+  "2160": {
+    "src": "assets/dishes/4994619ba396.webp",
+    "author": "Battlesnake1",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pearl_Milk_Tea_in_Chun_Shui_Tang.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 315,
+    "height": 420
+  },
+  "2161": {
+    "src": "assets/dishes/8d35c5f18c7f.webp",
+    "author": "CNEcija12345",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taiwan_fried_chickenCNE_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 313
+  },
   "2162": {
     "src": "assets/dishes/eb72e106c3ad.webp",
     "author": "Joy",
@@ -2110,6 +2794,15 @@ const recipePhotos = {
     "author": "ThomasYehYeh",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Oven_baked_Hujiao_bing_ready_to_be_handed_to_buyers_in_Taipei.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2165": {
+    "src": "assets/dishes/ee16d111ad86.webp",
+    "author": "EAT&ART TARO",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%AE%A2%E5%AE%B6%E5%B0%8F%E7%82%9201.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 500,
     "height": 375
@@ -2131,6 +2824,15 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "width": 500,
     "height": 332
+  },
+  "2172": {
+    "src": "assets/dishes/e409355837a6.webp",
+    "author": "bryan... from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_%E8%82%89%E7%87%A5%E4%B9%BE%E9%BA%B5,_%E6%A5%8A%E6%8E%92%E9%AA%A8%E9%85%A5%E9%BA%B5,_%E8%A5%BF%E9%96%80%E7%94%BA%E6%A5%8A%E6%8E%92%E9%AA%A8%E9%85%A5%E9%BA%B5,_%E5%8F%B0%E5%8C%97_(13918175487).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 420,
+    "height": 420
   },
   "2175": {
     "src": "assets/dishes/77f2fd079568.webp",
@@ -2195,6 +2897,33 @@ const recipePhotos = {
     "width": 500,
     "height": 333
   },
+  "2186": {
+    "src": "assets/dishes/b27b07779e6f.webp",
+    "author": "bryan... from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuttlefish_geng_(28056785755).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 315,
+    "height": 420
+  },
+  "2187": {
+    "src": "assets/dishes/eba76ce4a7dd.webp",
+    "author": "bryan... from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_%E8%80%81%E8%88%85%E7%9A%84%E5%AE%B6%E9%84%89%E5%91%B3,_%E9%85%B8%E8%8F%9C%E7%99%BD%E8%82%89%E9%8D%8B,_%E8%80%81%E8%88%85%E9%85%B8%E8%8F%9C%E7%99%BD%E8%82%89%E9%8D%8B,_%E5%8F%B0%E5%8C%97_(19450311409).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2199": {
+    "src": "assets/dishes/820d2da27ef9.webp",
+    "author": "Fumikas Sagisavas",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Winter_melon_punch_(traditional_wax_gourd_drink).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 315,
+    "height": 420
+  },
   "2201": {
     "src": "assets/dishes/1f172e4ec55d.webp",
     "author": "KKPCW",
@@ -2231,6 +2960,15 @@ const recipePhotos = {
     "width": 500,
     "height": 332
   },
+  "2209": {
+    "src": "assets/dishes/d5fa378a7d1b.webp",
+    "author": "くろふね",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%89%B9%E8%A3%BD%E3%81%A4%E3%81%91%E9%BA%BA%EF%BC%88%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0%E9%9D%92%E8%91%89%E8%88%B9%E6%A9%8B%E5%BA%97%EF%BC%8920260112-P1078661.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 500,
+    "height": 375
+  },
   "2211": {
     "src": "assets/dishes/da8594bd4e40.webp",
     "author": "円周率３パーセント",
@@ -2248,6 +2986,123 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 315,
     "height": 420
+  },
+  "2214": {
+    "src": "assets/dishes/22aba4c406d2.webp",
+    "author": "Raita Futo from Tokyo, Japan",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%81%B7%E3%82%8A%E3%81%B7%E3%82%8A%E6%B5%B7%E8%80%81%E3%82%AB%E3%83%84_(24984011805).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 333
+  },
+  "2227": {
+    "src": "assets/dishes/50aecb318846.webp",
+    "author": "円周率３パーセント",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%BB%92%E5%A4%A9%E7%89%A9%E7%94%A3_%E5%A4%A7%E9%BB%92%E6%A7%98%E3%81%AE%E3%81%8A%E3%81%AB%E3%81%8E%E3%82%8A%EF%BC%88%E3%83%84%E3%83%8A%E3%83%9E%E3%83%A8%EF%BC%89_c20250526b.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 334
+  },
+  "2228": {
+    "src": "assets/dishes/853be1b9df0e.webp",
+    "author": "Evelyn-rose",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Miso-Katsu-Teishoku-1.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2229": {
+    "src": "assets/dishes/5ca05b578bb8.webp",
+    "author": "Ocdp",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Katsu-curry_003.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 387
+  },
+  "2231": {
+    "src": "assets/dishes/739ff83e68d8.webp",
+    "author": "dishhh",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Japanese_yellowtail_teriyaki_by_dishhh.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 315,
+    "height": 420
+  },
+  "2236": {
+    "src": "assets/dishes/6b3ff6e4aae1.webp",
+    "author": "HungryHuy",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Agedashi_tofu,_fried_tofu_with_broth.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 500,
+    "height": 331
+  },
+  "2237": {
+    "src": "assets/dishes/3331e14a6427.webp",
+    "author": "Lombroso",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinach_Ohitashi.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2238": {
+    "src": "assets/dishes/bb8d157a76cc.webp",
+    "author": "Kentin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nimono_of_japanese_pumpkin_2014.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 462,
+    "height": 420
+  },
+  "2245": {
+    "src": "assets/dishes/72ef464bf1b6.webp",
+    "author": "くろふね",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%89%8B%E7%BE%BD%E5%85%88%E5%94%90%E6%8F%9A%E3%81%92%EF%BC%88%E9%A2%A8%E6%9D%A5%E5%9D%8A%E6%9D%B1%E5%B2%A1%E5%B4%8E%E9%A7%85%E5%89%8D%E5%BA%97%EF%BC%89.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 334
+  },
+  "2246": {
+    "src": "assets/dishes/9d510a68e5a0.webp",
+    "author": "Francesc Fort",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Porc_a_l%27estil_Okinawa_-_Tora_Taverna_Japonesa.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2247": {
+    "src": "assets/dishes/2f76aec986b5.webp",
+    "author": "katorisi",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Castella,made_in_nagasaki-city,japan.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 335
+  },
+  "2249": {
+    "src": "assets/dishes/c54601d5e343.webp",
+    "author": "akira yamada from Yokohama (横浜市中区 伊勢佐木町 - Isezakicho )",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anmitsu_in_Isezakicho.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2250": {
+    "src": "assets/dishes/0c434a7978bc.webp",
+    "author": "Ocdp",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Souffl%C3%A9-style_cheesecake_001.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
   },
   "2251": {
     "src": "assets/dishes/034dd406e6a4.webp",
@@ -2267,6 +3122,24 @@ const recipePhotos = {
     "width": 500,
     "height": 374
   },
+  "2254": {
+    "src": "assets/dishes/acc38e96fadb.webp",
+    "author": "Sean Chiu",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%B9%AF%E7%B2%84%E6%A2%9D.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 398,
+    "height": 420
+  },
+  "2309": {
+    "src": "assets/dishes/7a75ba4b07eb.webp",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Khao_tom_pla.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 331
+  },
   "2318": {
     "src": "assets/dishes/c47facfeb115.webp",
     "author": "Takeaway",
@@ -2275,6 +3148,33 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "width": 420,
     "height": 420
+  },
+  "2324": {
+    "src": "assets/dishes/1930cb3b7390.webp",
+    "author": "Boonlert",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sticky_Rice_with_Egg_Custard.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 281
+  },
+  "2329": {
+    "src": "assets/dishes/a865be3ab4c6.webp",
+    "author": "Vee Satayamas",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%A5%E0%B8%B2%E0%B8%9A%E0%B8%AB%E0%B8%A1%E0%B8%B9_%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%B9%E0%B8%AD%E0%B8%B5%E0%B9%8A%E0%B8%94.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2340": {
+    "src": "assets/dishes/373c09c65cf0.webp",
+    "author": "Tlengam",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%B9%84%E0%B8%81%E0%B9%88%E0%B8%9C%E0%B8%B1%E0%B8%94%E0%B8%82%E0%B8%B4%E0%B8%87.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
   },
   "2366": {
     "src": "assets/dishes/85f584d35121.webp",
@@ -2285,6 +3185,51 @@ const recipePhotos = {
     "width": 500,
     "height": 331
   },
+  "2369": {
+    "src": "assets/dishes/f3b287004af8.webp",
+    "author": "Phương Huy",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A8_h%E1%BA%A1t_sen_%C4%90%C3%B4ng_H%C3%A0_nh%C3%A0_l%C3%A0m_v%C3%A0o_n%C4%83m_2016.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 330,
+    "height": 390
+  },
+  "2383": {
+    "src": "assets/dishes/109198cc02d7.webp",
+    "author": "Fernandotri",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_Kecap_Sriwijaya.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2384": {
+    "src": "assets/dishes/753c0927d53d.webp",
+    "author": "Oceanmuse",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ikan_Kuah_Kuning-3.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2385": {
+    "src": "assets/dishes/d379b74e0bbb.webp",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sayur_bening_bayam_jagung.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "width": 500,
+    "height": 352
+  },
+  "2387": {
+    "src": "assets/dishes/739ebe98b58b.webp",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tumis_kangkung_Makassar.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "width": 500,
+    "height": 375
+  },
   "2390": {
     "src": "assets/dishes/27e5098bfd44.webp",
     "author": "Sakurai Midori",
@@ -2294,6 +3239,15 @@ const recipePhotos = {
     "width": 500,
     "height": 375
   },
+  "2397": {
+    "src": "assets/dishes/fdb60634924d.webp",
+    "author": "Who'sisthis",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sayur_tumis.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 315,
+    "height": 420
+  },
   "2431": {
     "src": "assets/dishes/a783c0fb0f85.webp",
     "author": "Joy D. Ganaden",
@@ -2302,5 +3256,131 @@ const recipePhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "width": 500,
     "height": 333
+  },
+  "2433": {
+    "src": "assets/dishes/d6707d11ef35.webp",
+    "author": "FBenjr123",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adobong_sitaw_with_sili_02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 423,
+    "height": 420
+  },
+  "2439": {
+    "src": "assets/dishes/db264c4d32ab.webp",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:8233Cuisine_of_Bulacan_06.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2442": {
+    "src": "assets/dishes/6e6267a81345.webp",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:1213Cuisine_of_Bulacan_02.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2445": {
+    "src": "assets/dishes/5dcd21bd4321.webp",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:5467Paksiw_Tinolang_Isda_06.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2448": {
+    "src": "assets/dishes/18d1469b898e.webp",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:06867jfCuisine_Foods_Landmarks_Baliuag_Bulacanfvf_43.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2452": {
+    "src": "assets/dishes/c4cfc779a79d.webp",
+    "author": "くろふね",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%81%84%E3%81%8B%E3%82%81%E3%81%97%EF%BC%88%E3%81%84%E3%81%8B%E3%82%81%E3%81%97%E3%82%84%E7%83%B9%E9%B1%97%EF%BC%89.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 334
+  },
+  "2456": {
+    "src": "assets/dishes/faa3d5104d9c.webp",
+    "author": "Obsidian Soul",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adobong_pusit_(Squid_adobo,_Philippines)_02.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 281
+  },
+  "2487": {
+    "src": "assets/dishes/93b459d7f8c2.webp",
+    "author": "pelican",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chikuzen-ni.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "width": 500,
+    "height": 332
+  },
+  "2489": {
+    "src": "assets/dishes/ff494634979c.webp",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Oyster_Ushimado01s.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "width": 500,
+    "height": 333
+  },
+  "2493": {
+    "src": "assets/dishes/2af216fe7fdb.webp",
+    "author": "Lombroso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coffee_jelly_(2014-01-23).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "width": 500,
+    "height": 375
+  },
+  "2511": {
+    "src": "assets/dishes/ada741e803e0.webp",
+    "author": "Xufanc",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CVK-nam_ngiao-955.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 337
+  },
+  "2512": {
+    "src": "assets/dishes/4e2d11fa9436.webp",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaeng_hangle.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 335,
+    "height": 420
+  },
+  "2513": {
+    "src": "assets/dishes/b6ff58d9a33b.webp",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yum_pladook_foo.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 500,
+    "height": 329
+  },
+  "2514": {
+    "src": "assets/dishes/08ef626c3e0c.webp",
+    "author": "Index Librorum Permissorum",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom_Saep_2018-05-23_(1).jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 500,
+    "height": 420
   }
 };
