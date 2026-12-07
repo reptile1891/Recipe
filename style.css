@@ -1019,3 +1019,49 @@ header::before {
 .recipe-photo-credit { margin: 0 0 12px; }
 .recipe-photo-credit .recipe-hero-photo { margin-bottom: 5px; }
 .recipe-photo-credit figcaption { color: var(--secondary); font-size: .75rem; overflow-wrap: anywhere; }
+
+/* Ink, paper and a woven border for the cookbook. */
+body {
+  --paper-wash: #f5efdf;
+  --seal-red: #963c2c;
+  background: linear-gradient(115deg, var(--paper-wash), var(--surface) 72%);
+}
+body.dark, .dark body {
+  --paper-wash: #192922;
+  --seal-red: #edac91;
+}
+header {
+  background: linear-gradient(105deg, #102e29 8%, #245045 62%, #496248);
+  border-bottom: 3px double #c9ab72;
+}
+header .brand-seal {
+  border-radius: 4px 6px 3px 5px;
+  outline: 1px solid #f4cbaa;
+  outline-offset: -4px;
+  transform: rotate(-4deg);
+}
+.home-discover, .cuisine-article-heading {
+  border-inline-start: 4px solid var(--cuisine-ink, var(--seal-red));
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(90deg, transparent 0 5px,
+    color-mix(in srgb, var(--secondary) 4%, transparent) 5px 6px);
+  padding: clamp(16px, 3vw, 32px);
+}
+.home-discover > h2.sectiontitle, .cuisine-article-reading h3 {
+  font-family: Georgia, serif;
+  text-wrap: balance;
+}
+.recipe-catalog-card .recipe-card-art {
+  background:
+    repeating-radial-gradient(ellipse at 50% 100%, transparent 0 4px,
+      var(--cuisine-border, var(--border)) 5px 6px, transparent 7px 10px)
+      center bottom / 40px 20px,
+    var(--cuisine-light, var(--subtle));
+}
+.recipe-catalog-card .tilebody {
+  border-top: 2px solid var(--cuisine-border, var(--border));
+}
+.guide-cuisine-card {
+  border-inline-start: 4px solid var(--cuisine-ink);
+  border-radius: 4px 13px 13px 4px;
+}
